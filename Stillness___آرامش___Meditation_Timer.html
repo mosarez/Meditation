@@ -1,0 +1,2291 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="آرامش" />
+  <meta name="theme-color" content="#0f1215" />
+  <title>آرامش — تایمر مدیتیشن</title>
+  <style>
+    /* ==========================================================================
+       Design Tokens & Base Reset
+       ========================================================================== */
+    :root {
+      --bg-base: #0f1215;
+      --bg-surface: #171c21;
+      --bg-elevated: #1f262d;
+      --border-subtle: #28313a;
+      --accent: #8fb3a9;
+      --accent-soft: rgba(143, 179, 169, 0.14);
+      --accent-hover: #a0c2b8;
+      --text-primary: #e8edf0;
+      --text-secondary: #93a0aa;
+      --text-muted: #697580;
+      --danger: #d17474;
+      --danger-soft: rgba(209, 116, 116, 0.14);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --nav-height: 68px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Arabic", "SF Pro Text", "Geeza Pro", Tahoma, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      touch-action: manipulation;
+    }
+
+    button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .ltr-num {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       App Shell & Top Header
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      max-width: 540px;
+      margin: 0 auto;
+      padding-top: calc(var(--safe-top) + 10px);
+      padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 20px);
+      padding-inline: 18px;
+    }
+
+    .app-shell.session-active {
+      padding-bottom: calc(var(--safe-bottom) + 24px);
+      justify-content: center;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 2px 14px;
+    }
+
+    .top-bar.hidden {
+      display: none;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .lang-toggle {
+      min-height: 36px;
+      min-width: 64px;
+      padding: 0 12px;
+      border-radius: var(--radius-full);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .lang-toggle:active {
+      transform: scale(0.96);
+      background: var(--bg-elevated);
+    }
+
+    .view {
+      display: none;
+      flex-direction: column;
+      gap: 18px;
+      flex: 1;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .view.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       Typography & Section Headers
+       ========================================================================== */
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin: 0 0 10px 0;
+    }
+
+    html[dir="ltr"] .section-label {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ==========================================================================
+       Cards & Form Controls
+       ========================================================================== */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .card-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .input, .select {
+      width: 100%;
+      min-height: 44px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      color: var(--text-primary);
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--accent);
+    }
+
+    .select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2393a0aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-inline-end: 36px;
+    }
+
+    html[dir="rtl"] .select {
+      background-position: left 12px center;
+    }
+
+    /* ==========================================================================
+       Buttons
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: var(--radius-full);
+      font-size: 15px;
+      font-weight: 500;
+      transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0d1412;
+      font-weight: 600;
+    }
+
+    .btn-primary:active:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 0 12px;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(209, 116, 116, 0.25);
+    }
+
+    .btn-icon {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .btn-icon:active:not(:disabled) {
+      background: var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-icon.danger {
+      color: var(--danger);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       Timer Ready View
+       ========================================================================== */
+    .ready-hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 12px 6px 24px;
+      gap: 18px;
+    }
+
+    .ready-routine-name {
+      font-size: 26px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .ready-total-time {
+      font-size: 56px;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+      margin: 0;
+      line-height: 1.05;
+    }
+
+    .ready-meta {
+      color: var(--text-secondary);
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .start-btn-large {
+      min-height: 56px;
+      padding: 0 52px;
+      font-size: 18px;
+      border-radius: var(--radius-full);
+      margin-top: 6px;
+      box-shadow: 0 8px 28px rgba(143, 179, 169, 0.18);
+    }
+
+    .interval-preview-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .interval-preview-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+    }
+
+    .interval-preview-item .dur {
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       Distraction-Free Active Meditation Screen
+       ========================================================================== */
+    .meditation-screen {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      min-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 48px);
+      width: 100%;
+      padding: 20px 8px 12px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .meditation-screen.active {
+      display: flex;
+    }
+
+    .meditation-top {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: var(--bg-elevated);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: var(--radius-full);
+      transition: width 0.25s linear;
+    }
+
+    .session-progress-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .meditation-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      margin: auto 0;
+      padding: 24px 0;
+    }
+
+    .current-interval-label {
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .countdown-display {
+      font-size: clamp(68px, 20vw, 96px);
+      font-weight: 200;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: var(--text-primary);
+      margin: 6px 0;
+    }
+
+    .countdown-display.paused {
+      opacity: 0.5;
+    }
+
+    .next-interval-label {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .meditation-controls {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 340px;
+    }
+
+    .meditation-controls-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       Routines Editor
+       ========================================================================== */
+    .routine-selector-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .interval-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .interval-card-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .interval-index {
+      width: 26px;
+      height: 26px;
+      border-radius: var(--radius-full);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .interval-card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .time-inputs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .time-field {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0 8px;
+      min-height: 44px;
+    }
+
+    .time-field input {
+      width: 42px;
+      background: transparent;
+      border: none;
+      text-align: center;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .time-field span {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .interval-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ==========================================================================
+       Sound & Sliders
+       ========================================================================== */
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .slider-value {
+      color: var(--text-secondary);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: var(--bg-elevated);
+      border-radius: var(--radius-full);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      border: 2px solid var(--bg-base);
+    }
+
+    /* Toggle Switch */
+    .toggle {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-full);
+      transition: background-color 0.2s ease;
+    }
+
+    .toggle-slider::before {
+      content: "";
+      position: absolute;
+      height: 22px;
+      width: 22px;
+      left: 3px;
+      top: 3px;
+      background: var(--text-secondary);
+      border-radius: 50%;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .toggle input:checked + .toggle-slider {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .toggle input:checked + .toggle-slider::before {
+      transform: translateX(20px);
+      background: var(--accent);
+    }
+
+    .track-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+    }
+
+    .track-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .track-name {
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .track-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .file-upload-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--accent);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .file-upload-label input {
+      display: none;
+    }
+
+    /* ==========================================================================
+       Bottom Navigation Bar
+       ========================================================================== */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 18, 21, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-subtle);
+      padding-bottom: var(--safe-bottom);
+      z-index: 40;
+    }
+
+    .bottom-nav.hidden {
+      display: none;
+    }
+
+    .bottom-nav-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      height: var(--nav-height);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+    }
+
+    .nav-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ==========================================================================
+       Modal & Toast
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 360px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .modal-message {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 16px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 120;
+      white-space: nowrap;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+
+    <!-- Top Header with Language Toggle -->
+    <header class="top-bar" id="topBar">
+      <div class="brand-title" id="brandTitle">آرامش</div>
+      <button id="btnLangToggle" class="lang-toggle" aria-label="Switch Language">EN</button>
+    </header>
+
+    <!-- ======================================================================
+         TAB 1: MEDITATE (Ready View)
+         ====================================================================== -->
+    <main id="viewTimer" class="view active">
+      <div class="ready-hero">
+        <div style="width: 100%; max-width: 300px;">
+          <select id="timerRoutineSelect" class="select"></select>
+        </div>
+
+        <h1 class="ready-routine-name" id="readyRoutineName"></h1>
+        <p class="ready-total-time ltr-num" id="readyTotalTime">15:00</p>
+
+        <div class="ready-meta">
+          <span id="readyIntervalCount"></span>
+          <span id="readyMusicName"></span>
+        </div>
+
+        <button id="btnStartSession" class="btn btn-primary start-btn-large"></button>
+
+        <div class="interval-preview-list" id="readyIntervalList"></div>
+      </div>
+    </main>
+
+    <!-- ======================================================================
+         DISTRACTION-FREE MEDITATION SCREEN
+         ====================================================================== -->
+    <section id="meditationScreen" class="meditation-screen">
+      <div class="meditation-top">
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sessionProgressBar">
+          <div class="progress-fill" id="sessionProgressFill"></div>
+        </div>
+        <div class="session-progress-text" id="sessionProgressText"></div>
+      </div>
+
+      <div class="meditation-center">
+        <h2 class="current-interval-label" id="activeIntervalName"></h2>
+        <div class="countdown-display ltr-num" id="activeCountdown">05:00</div>
+        <p class="next-interval-label" id="activeNextInterval"></p>
+      </div>
+
+      <div class="meditation-controls" id="activeControls">
+        <button id="btnPauseResume" class="btn btn-primary btn-full"></button>
+        <div class="meditation-controls-row">
+          <button id="btnSkipInterval" class="btn btn-secondary"></button>
+          <button id="btnStopSession" class="btn btn-danger"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: ROUTINES
+         ====================================================================== -->
+    <section id="viewRoutines" class="view">
+      <div class="page-header">
+        <h1 class="page-title" id="routinesPageTitle"></h1>
+        <button id="btnNewRoutine" class="btn btn-secondary" style="min-height: 40px; padding: 0 14px;"></button>
+      </div>
+
+      <div class="card card-stack">
+        <div class="section-label" style="margin-bottom: 0;" id="lblSelectedRoutine"></div>
+        <div class="routine-selector-row">
+          <select id="editRoutineSelect" class="select"></select>
+          <button id="btnDeleteRoutine" class="btn-icon danger">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+          </button>
+        </div>
+
+        <label style="display:flex; flex-direction:column; gap:6px;">
+          <span class="section-label" style="margin:0;" id="lblRoutineName"></span>
+          <input type="text" id="editRoutineName" class="input" maxlength="60" />
+        </label>
+
+        <label style="display:flex; flex-direction:column; gap:6px;">
+          <span class="section-label" style="margin:0;" id="lblRoutineTrack"></span>
+          <select id="editRoutineTrack" class="select"></select>
+        </label>
+      </div>
+
+      <div>
+        <div class="row" style="margin-bottom: 10px;">
+          <div class="section-label" style="margin:0;" id="lblIntervals"></div>
+          <span id="editRoutineTotal" style="font-size:13px; color:var(--text-secondary);"></span>
+        </div>
+
+        <div id="intervalsContainer" class="card-stack"></div>
+
+        <button id="btnAddInterval" class="btn btn-secondary btn-full" style="margin-top: 12px;"></button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         TAB 3: AUDIO
+         ====================================================================== -->
+    <section id="viewSound" class="view">
+      <div class="page-header">
+        <h1 class="page-title" id="soundPageTitle"></h1>
+      </div>
+
+      <!-- Background Music Library -->
+      <div class="card card-stack">
+        <div class="section-label" style="margin:0;" id="lblBgMusic"></div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <span id="lblMusicVolume"></span>
+            <span class="slider-value ltr-num" id="musicVolumeLabel">50%</span>
+          </div>
+          <input type="range" id="musicVolumeSlider" min="0" max="100" value="50" />
+        </div>
+
+        <label class="file-upload-label">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span id="lblUploadAudio"></span>
+          <input type="file" id="audioFileInput" accept="audio/*,.mp3,.m4a,.wav" />
+        </label>
+
+        <div id="trackList" class="card-stack"></div>
+      </div>
+
+      <!-- Transition Sounds -->
+      <div class="card card-stack">
+        <div class="row">
+          <div class="section-label" style="margin:0;" id="lblTransitionSound"></div>
+          <label class="toggle">
+            <input type="checkbox" id="transitionEnabledToggle" checked />
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <div class="row">
+          <select id="transitionSoundSelect" class="select"></select>
+          <button id="btnPreviewSound" class="btn btn-secondary" style="flex-shrink:0;"></button>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <span id="lblTransitionVolume"></span>
+            <span class="slider-value ltr-num" id="transitionVolumeLabel">70%</span>
+          </div>
+          <input type="range" id="transitionVolumeSlider" min="0" max="100" value="70" />
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ========================================================================
+       BOTTOM NAVIGATION
+       ======================================================================== -->
+  <nav class="bottom-nav" id="bottomNav">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-tab="timer">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M9 2h6"/></svg>
+        <span id="navTimerLabel"></span>
+      </button>
+      <button class="nav-btn" data-tab="routines">
+        <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+        <span id="navRoutinesLabel"></span>
+      </button>
+      <button class="nav-btn" data-tab="sound">
+        <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <span id="navSoundLabel"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========================================================================
+       CUSTOM MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <p class="modal-message" id="modalMessage"></p>
+      <div class="modal-actions">
+        <button id="modalCancel" class="btn btn-ghost"></button>
+        <button id="modalConfirm" class="btn btn-danger"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. Internationalization (FA / EN)
+         ====================================================================== */
+      const I18N = {
+        fa: {
+          appTitle: 'آرامش — تایمر مدیتیشن',
+          brand: 'آرامش',
+          langBtn: 'EN',
+          navTimer: 'مدیتیشن',
+          navRoutines: 'برنامه‌ها',
+          navSound: 'صدا و موسیقی',
+          start: 'شروع',
+          pause: 'توقف موقت',
+          resume: 'ادامه',
+          skipInterval: 'مرحله بعد',
+          stopSession: 'پایان جلسه',
+          finish: 'پایان جلسه',
+          nextPrefix: 'بعدی: ',
+          bgMusicPrefix: 'موسیقی پس‌زمینه: ',
+          none: 'بدون موسیقی',
+          intervalCount: (n) => `${n} مرحله`,
+          remainingOf: (rem, tot) => `${rem} باقی‌مانده از ${tot}`,
+          routinesTitle: 'برنامه‌ها',
+          newRoutineBtn: '+ جدید',
+          selectedRoutine: 'برنامه انتخاب‌شده',
+          routineName: 'نام برنامه',
+          routineNamePlaceholder: 'نام برنامه',
+          routineTrack: 'موسیقی پس‌زمینه این برنامه',
+          intervals: 'مراحل',
+          totalPrefix: 'مجموع: ',
+          addInterval: '+ افزودن مرحله',
+          intervalNamePlaceholder: 'نام مرحله',
+          minShort: 'دقیقه',
+          secShort: 'ثانیه',
+          moveUp: 'انتقال به بالا',
+          moveDown: 'انتقال به پایین',
+          delete: 'حذف',
+          cancel: 'انصراف',
+          soundTitle: 'صدا و موسیقی',
+          bgMusic: 'موسیقی پس‌زمینه',
+          musicVolume: 'صدای موسیقی',
+          uploadAudio: 'افزودن فایل صوتی (MP3, M4A, WAV)',
+          noTracks: 'هنوز فایل صوتی اضافه نشده است.',
+          transitionSound: 'صدای تغییر مرحله',
+          transitionVolume: 'صدای زنگ تغییر مرحله',
+          preview: 'پخش آزمایشی',
+          sounds: {
+            'singing-bowl': 'کاسه تبتی ملایم',
+            'temple-bell': 'زنگ معبد گرم',
+            'gentle-chime': 'زنگوله آرام',
+            'woodblock': 'ضربه چوب آرام'
+          },
+          defaults: {
+            routineName: 'مدیتیشن روزانه',
+            i1: 'تنفس',
+            i2: 'ریلکسیشن عضلانی',
+            i3: 'ذهن‌آگاهی',
+            i4: 'مدیتیشن سکوت',
+            newRoutine: (n) => `برنامه جدید ${n}`,
+            newInterval: (n) => `مرحله ${n}`,
+            untitled: 'بدون عنوان'
+          },
+          modals: {
+            deleteRoutineTitle: 'حذف برنامه',
+            deleteRoutineMsg: (name) => `آیا برنامه «${name}» حذف شود؟`,
+            deleteTrackTitle: 'حذف فایل صوتی',
+            deleteTrackMsg: (name) => `آیا فایل «${name}» از این دستگاه حذف شود؟`
+          },
+          toasts: {
+            saveError: 'ذخیره تنظیمات با خطا مواجه شد',
+            needInterval: 'برای شروع حداقل یک مرحله اضافه کنید',
+            needDuration: 'مدت زمان باید بیشتر از ۰ ثانیه باشد',
+            audioPlayError: 'پخش فایل صوتی انتخاب‌شده ممکن نشد',
+            sessionComplete: 'جلسه مدیتیشن به پایان رسید',
+            routineCreated: 'برنامه جدید ساخته شد',
+            routineDeleted: 'برنامه حذف شد',
+            trackSaved: 'فایل صوتی روی دستگاه ذخیره شد',
+            trackSaveError: 'ذخیره فایل صوتی ناموفق بود',
+            trackDeleted: 'فایل صوتی حذف شد'
+          }
+        },
+        en: {
+          appTitle: 'Stillness — Meditation Timer',
+          brand: 'Stillness',
+          langBtn: 'فارسی',
+          navTimer: 'Meditate',
+          navRoutines: 'Routines',
+          navSound: 'Audio',
+          start: 'Start',
+          pause: 'Pause',
+          resume: 'Resume',
+          skipInterval: 'Skip interval',
+          stopSession: 'Stop session',
+          finish: 'Finish',
+          nextPrefix: 'Next: ',
+          bgMusicPrefix: 'Background music: ',
+          none: 'None',
+          intervalCount: (n) => `${n} ${n === 1 ? 'interval' : 'intervals'}`,
+          remainingOf: (rem, tot) => `${rem} remaining of ${tot}`,
+          routinesTitle: 'Routines',
+          newRoutineBtn: '+ New',
+          selectedRoutine: 'Selected Routine',
+          routineName: 'Routine Name',
+          routineNamePlaceholder: 'Routine name',
+          routineTrack: 'Background Music for Routine',
+          intervals: 'Intervals',
+          totalPrefix: 'Total: ',
+          addInterval: '+ Add Interval',
+          intervalNamePlaceholder: 'Interval name',
+          minShort: 'min',
+          secShort: 'sec',
+          moveUp: 'Move up',
+          moveDown: 'Move down',
+          delete: 'Delete',
+          cancel: 'Cancel',
+          soundTitle: 'Audio',
+          bgMusic: 'Background Music',
+          musicVolume: 'Music Volume',
+          uploadAudio: 'Upload Audio (MP3, M4A, WAV)',
+          noTracks: 'No audio tracks uploaded yet.',
+          transitionSound: 'Transition Sound',
+          transitionVolume: 'Transition Volume',
+          preview: 'Preview',
+          sounds: {
+            'singing-bowl': 'Soft Singing Bowl',
+            'temple-bell': 'Warm Temple Bell',
+            'gentle-chime': 'Gentle Chime',
+            'woodblock': 'Calm Woodblock'
+          },
+          defaults: {
+            routineName: 'Daily Meditation',
+            i1: 'Breathing',
+            i2: 'Muscle relaxation',
+            i3: 'Mindfulness',
+            i4: 'Silent meditation',
+            newRoutine: (n) => `New Routine ${n}`,
+            newInterval: (n) => `Interval ${n}`,
+            untitled: 'Untitled'
+          },
+          modals: {
+            deleteRoutineTitle: 'Delete Routine',
+            deleteRoutineMsg: (name) => `Delete "${name}"?`,
+            deleteTrackTitle: 'Delete Audio Track',
+            deleteTrackMsg: (name) => `Remove "${name}" from this device?`
+          },
+          toasts: {
+            saveError: 'Unable to save settings locally',
+            needInterval: 'Add at least one interval to start',
+            needDuration: 'Set a duration greater than 0 seconds',
+            audioPlayError: 'Could not play selected audio track',
+            sessionComplete: 'Meditation complete',
+            routineCreated: 'New routine created',
+            routineDeleted: 'Routine deleted',
+            trackSaved: 'Audio saved locally',
+            trackSaveError: 'Failed to save audio file',
+            trackDeleted: 'Track deleted'
+          }
+        }
+      };
+
+      const t = () => I18N[state.lang] || I18N.fa;
+
+      /* ======================================================================
+         2. Utilities
+         ====================================================================== */
+      const uid = () => 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+
+      function formatTime(totalSeconds) {
+        const clamped = Math.max(0, Math.ceil(totalSeconds));
+        const mins = Math.floor(clamped / 60);
+        const secs = clamped % 60;
+        return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+      }
+
+      function formatBytes(bytes) {
+        if (!bytes) return '0 KB';
+        const mb = bytes / (1024 * 1024);
+        return mb >= 1 ? mb.toFixed(1) + ' MB' : Math.max(1, Math.round(bytes / 1024)) + ' KB';
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, s => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        })[s]);
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('visible'), 2500);
+      }
+
+      function showConfirm(title, message, confirmLabel) {
+        return new Promise((resolve) => {
+          const backdrop = document.getElementById('modalBackdrop');
+          document.getElementById('modalTitle').textContent = title;
+          document.getElementById('modalMessage').textContent = message;
+          const btnConfirm = document.getElementById('modalConfirm');
+          const btnCancel = document.getElementById('modalCancel');
+          btnConfirm.textContent = confirmLabel || t().delete;
+          btnCancel.textContent = t().cancel;
+          backdrop.classList.add('open');
+
+          const cleanup = (result) => {
+            backdrop.classList.remove('open');
+            btnConfirm.removeEventListener('click', onConfirm);
+            btnCancel.removeEventListener('click', onCancel);
+            resolve(result);
+          };
+          const onConfirm = () => cleanup(true);
+          const onCancel = () => cleanup(false);
+
+          btnConfirm.addEventListener('click', onConfirm);
+          btnCancel.addEventListener('click', onCancel);
+        });
+      }
+
+      /* ======================================================================
+         3. LocalStorage State & Localized Default Resolution
+         ====================================================================== */
+      const STORAGE_KEY = 'stillness_meditation_v2';
+
+      function createDefaultState() {
+        return {
+          lang: 'fa',
+          activeRoutineId: 'routine_daily',
+          routines: [
+            {
+              id: 'routine_daily',
+              name: '',
+              customName: false,
+              trackId: '',
+              intervals: [
+                { id: 'def_i1', defaultKey: 'i1', name: '', customName: false, minutes: 5, seconds: 0 },
+                { id: 'def_i2', defaultKey: 'i2', name: '', customName: false, minutes: 2, seconds: 0 },
+                { id: 'def_i3', defaultKey: 'i3', name: '', customName: false, minutes: 5, seconds: 0 },
+                { id: 'def_i4', defaultKey: 'i4', name: '', customName: false, minutes: 3, seconds: 0 }
+              ]
+            }
+          ],
+          settings: {
+            musicVolume: 50,
+            transitionSound: 'singing-bowl',
+            transitionVolume: 70,
+            transitionEnabled: true
+          }
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.routines) || parsed.routines.length === 0) {
+            return createDefaultState();
+          }
+          parsed.lang = parsed.lang === 'en' ? 'en' : 'fa';
+          parsed.settings = Object.assign(
+            { musicVolume: 50, transitionSound: 'singing-bowl', transitionVolume: 70, transitionEnabled: true },
+            parsed.settings || {}
+          );
+          if (!parsed.routines.some(r => r.id === parsed.activeRoutineId)) {
+            parsed.activeRoutineId = parsed.routines[0].id;
+          }
+          return parsed;
+        } catch (_) {
+          return createDefaultState();
+        }
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {
+          showToast(t().toasts.saveError);
+        }
+      }
+
+      function getRoutineDisplayName(routine) {
+        if (routine.id === 'routine_daily' && !routine.customName) {
+          return t().defaults.routineName;
+        }
+        return routine.name || t().defaults.untitled;
+      }
+
+      function getIntervalDisplayName(interval) {
+        if (interval.defaultKey && !interval.customName) {
+          return t().defaults[interval.defaultKey] || interval.name || t().defaults.untitled;
+        }
+        return interval.name || t().defaults.untitled;
+      }
+
+      function getActiveRoutine() {
+        return state.routines.find(r => r.id === state.activeRoutineId) || state.routines[0];
+      }
+
+      function getRoutineDurationSeconds(routine) {
+        return routine.intervals.reduce((sum, item) => sum + (item.minutes * 60) + item.seconds, 0);
+      }
+
+      /* ======================================================================
+         4. IndexedDB Audio Storage
+         ====================================================================== */
+      const DB_NAME = 'StillnessAudioDB';
+      const DB_VERSION = 1;
+      const STORE_NAME = 'tracks';
+      let dbPromise = null;
+      let savedTracks = [];
+
+      function openAudioDB() {
+        if (dbPromise) return dbPromise;
+        dbPromise = new Promise((resolve, reject) => {
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+        return dbPromise;
+      }
+
+      async function saveTrackToDB(file) {
+        const buffer = await file.arrayBuffer();
+        const db = await openAudioDB();
+        const record = {
+          id: uid(),
+          name: file.name,
+          type: file.type || 'audio/mpeg',
+          size: file.size,
+          data: buffer,
+          createdAt: Date.now()
+        };
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).put(record);
+          tx.oncomplete = () => resolve(record);
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      async function listTracksFromDB() {
+        const db = await openAudioDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).getAll();
+          req.onsuccess = () => {
+            resolve((req.result || []).map(item => ({
+              id: item.id,
+              name: item.name,
+              type: item.type,
+              size: item.size
+            })));
+          };
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function getTrackDataFromDB(id) {
+        const db = await openAudioDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).get(id);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function deleteTrackFromDB(id) {
+        const db = await openAudioDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).delete(id);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      /* ======================================================================
+         5. Web Audio API Engine (Background Music + Synthesized Transitions)
+         ====================================================================== */
+      class AudioEngine {
+        constructor() {
+          this.ctx = null;
+          this.musicGain = null;
+          this.transitionGain = null;
+          this.musicSource = null;
+          this.musicBuffer = null;
+          this.loadedTrackId = null;
+          this.musicOffset = 0;
+          this.musicStartTime = 0;
+          this.isMusicPlaying = false;
+        }
+
+        unlock() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            this.ctx = new AudioCtx();
+            this.musicGain = this.ctx.createGain();
+            this.transitionGain = this.ctx.createGain();
+            this.musicGain.connect(this.ctx.destination);
+            this.transitionGain.connect(this.ctx.destination);
+            this.setMusicVolume(state.settings.musicVolume);
+            this.setTransitionVolume(state.settings.transitionVolume);
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        }
+
+        setMusicVolume(percent) {
+          if (!this.ctx || !this.musicGain) return;
+          const vol = Math.max(0, Math.min(1, percent / 100));
+          this.musicGain.gain.setTargetAtTime(vol, this.ctx.currentTime, 0.03);
+        }
+
+        setTransitionVolume(percent) {
+          if (!this.ctx || !this.transitionGain) return;
+          const vol = Math.max(0, Math.min(1, percent / 100));
+          this.transitionGain.gain.setTargetAtTime(vol, this.ctx.currentTime, 0.02);
+        }
+
+        async prepareTrack(trackId) {
+          if (!trackId) {
+            this.musicBuffer = null;
+            this.loadedTrackId = null;
+            return false;
+          }
+          if (this.loadedTrackId === trackId && this.musicBuffer) {
+            return true;
+          }
+          const record = await getTrackDataFromDB(trackId);
+          if (!record || !record.data) {
+            this.musicBuffer = null;
+            this.loadedTrackId = null;
+            return false;
+          }
+          this.unlock();
+          const copy = record.data.slice(0);
+          this.musicBuffer = await this.ctx.decodeAudioData(copy);
+          this.loadedTrackId = trackId;
+          return true;
+        }
+
+        startMusic(offset = 0) {
+          if (!this.ctx || !this.musicBuffer) return;
+          this.stopMusicNodeOnly();
+
+          const source = this.ctx.createBufferSource();
+          source.buffer = this.musicBuffer;
+          source.loop = true;
+          source.connect(this.musicGain);
+
+          const safeOffset = offset % this.musicBuffer.duration;
+          source.start(0, safeOffset);
+
+          this.musicSource = source;
+          this.musicOffset = safeOffset;
+          this.musicStartTime = this.ctx.currentTime;
+          this.isMusicPlaying = true;
+        }
+
+        pauseMusic() {
+          if (!this.isMusicPlaying || !this.ctx || !this.musicBuffer) return;
+          const elapsed = this.ctx.currentTime - this.musicStartTime;
+          this.musicOffset = (this.musicOffset + elapsed) % this.musicBuffer.duration;
+          this.stopMusicNodeOnly();
+          this.isMusicPlaying = false;
+        }
+
+        resumeMusic() {
+          if (!this.musicBuffer || this.isMusicPlaying) return;
+          this.unlock();
+          this.startMusic(this.musicOffset);
+        }
+
+        stopMusic() {
+          this.stopMusicNodeOnly();
+          this.musicOffset = 0;
+          this.isMusicPlaying = false;
+        }
+
+        stopMusicNodeOnly() {
+          if (this.musicSource) {
+            try {
+              this.musicSource.stop();
+              this.musicSource.disconnect();
+            } catch (_) {}
+            this.musicSource = null;
+          }
+        }
+
+        playTransitionSound(soundKey, isCompletion = false) {
+          this.unlock();
+          if (!this.ctx || !this.transitionGain) return;
+          const now = this.ctx.currentTime;
+          this.triggerSoundAt(soundKey, now, 1.0);
+          if (isCompletion) {
+            this.triggerSoundAt(soundKey, now + 1.15, 0.72);
+          }
+        }
+
+        triggerSoundAt(soundKey, startTime, gainScale = 1.0) {
+          const ctx = this.ctx;
+          const dest = this.transitionGain;
+
+          if (soundKey === 'singing-bowl') {
+            [
+              { freq: 220, amp: 0.45, decay: 4.0 },
+              { freq: 441.2, amp: 0.22, decay: 3.2 },
+              { freq: 660, amp: 0.12, decay: 2.4 },
+              { freq: 883, amp: 0.06, decay: 1.8 }
+            ].forEach(p => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(p.freq, startTime);
+              g.gain.setValueAtTime(0.0001, startTime);
+              g.gain.linearRampToValueAtTime(p.amp * gainScale, startTime + 0.08);
+              g.gain.exponentialRampToValueAtTime(0.0001, startTime + p.decay);
+              osc.connect(g);
+              g.connect(dest);
+              osc.start(startTime);
+              osc.stop(startTime + p.decay + 0.05);
+            });
+          } else if (soundKey === 'temple-bell') {
+            [
+              { freq: 164.81, amp: 0.5, decay: 4.6 },
+              { freq: 329.63, amp: 0.24, decay: 3.6 },
+              { freq: 496.5, amp: 0.14, decay: 2.8 },
+              { freq: 662.0, amp: 0.07, decay: 2.0 }
+            ].forEach(p => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(p.freq, startTime);
+              g.gain.setValueAtTime(0.0001, startTime);
+              g.gain.linearRampToValueAtTime(p.amp * gainScale, startTime + 0.03);
+              g.gain.exponentialRampToValueAtTime(0.0001, startTime + p.decay);
+              osc.connect(g);
+              g.connect(dest);
+              osc.start(startTime);
+              osc.stop(startTime + p.decay + 0.05);
+            });
+          } else if (soundKey === 'gentle-chime') {
+            [
+              { freq: 523.25, amp: 0.35, decay: 2.8 },
+              { freq: 1046.5, amp: 0.18, decay: 2.1 },
+              { freq: 1569.75, amp: 0.09, decay: 1.5 }
+            ].forEach(p => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(p.freq, startTime);
+              g.gain.setValueAtTime(0.0001, startTime);
+              g.gain.linearRampToValueAtTime(p.amp * gainScale, startTime + 0.015);
+              g.gain.exponentialRampToValueAtTime(0.0001, startTime + p.decay);
+              osc.connect(g);
+              g.connect(dest);
+              osc.start(startTime);
+              osc.stop(startTime + p.decay + 0.05);
+            });
+          } else if (soundKey === 'woodblock') {
+            [
+              { freq: 310, amp: 0.55, decay: 0.38 },
+              { freq: 625, amp: 0.22, decay: 0.2 }
+            ].forEach(p => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(p.freq, startTime);
+              osc.frequency.exponentialRampToValueAtTime(p.freq * 0.92, startTime + p.decay);
+              g.gain.setValueAtTime(0.0001, startTime);
+              g.gain.linearRampToValueAtTime(p.amp * gainScale, startTime + 0.008);
+              g.gain.exponentialRampToValueAtTime(0.0001, startTime + p.decay);
+              osc.connect(g);
+              g.connect(dest);
+              osc.start(startTime);
+              osc.stop(startTime + p.decay + 0.05);
+            });
+          }
+        }
+      }
+
+      const audio = new AudioEngine();
+
+      /* ======================================================================
+         6. Screen Wake Lock
+         ====================================================================== */
+      let wakeLockSentinel = null;
+
+      async function requestWakeLock() {
+        if (!('wakeLock' in navigator)) return;
+        try {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+        } catch (_) {}
+      }
+
+      async function releaseWakeLock() {
+        if (wakeLockSentinel) {
+          try { await wakeLockSentinel.release(); } catch (_) {}
+          wakeLockSentinel = null;
+        }
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && session.status === 'running') {
+          requestWakeLock();
+        }
+      });
+
+      /* ======================================================================
+         7. Accurate Time-Based Meditation Session Controller
+         ====================================================================== */
+      const session = {
+        status: 'idle',
+        routine: null,
+        intervalIndex: 0,
+        intervalEndTime: 0,
+        remainingMs: 0,
+        totalSessionMs: 0,
+        completedIntervalsMs: 0,
+        rafId: null,
+        tickIntervalId: null
+      };
+
+      async function startSession() {
+        const routine = getActiveRoutine();
+        if (!routine || routine.intervals.length === 0) {
+          showToast(t().toasts.needInterval);
+          return;
+        }
+
+        const totalSecs = getRoutineDurationSeconds(routine);
+        if (totalSecs <= 0) {
+          showToast(t().toasts.needDuration);
+          return;
+        }
+
+        audio.unlock();
+
+        session.routine = JSON.parse(JSON.stringify(routine));
+        session.intervalIndex = 0;
+        session.totalSessionMs = totalSecs * 1000;
+        session.completedIntervalsMs = 0;
+
+        if (routine.trackId) {
+          try {
+            const loaded = await audio.prepareTrack(routine.trackId);
+            if (loaded) audio.startMusic(0);
+          } catch (_) {
+            showToast(t().toasts.audioPlayError);
+          }
+        } else {
+          audio.stopMusic();
+        }
+
+        enterMeditationScreen();
+        startCurrentInterval();
+        requestWakeLock();
+      }
+
+      function startCurrentInterval() {
+        const current = session.routine.intervals[session.intervalIndex];
+        const durationMs = Math.max(1000, ((current.minutes * 60) + current.seconds) * 1000);
+        session.remainingMs = durationMs;
+        session.intervalEndTime = Date.now() + durationMs;
+        session.status = 'running';
+
+        updateActiveScreenUI();
+        startTimerLoops();
+      }
+
+      function startTimerLoops() {
+        stopTimerLoops();
+        const loop = () => {
+          if (session.status !== 'running') return;
+          tickSession();
+          session.rafId = requestAnimationFrame(loop);
+        };
+        session.rafId = requestAnimationFrame(loop);
+        session.tickIntervalId = setInterval(() => {
+          if (session.status === 'running') tickSession();
+        }, 250);
+      }
+
+      function stopTimerLoops() {
+        if (session.rafId) {
+          cancelAnimationFrame(session.rafId);
+          session.rafId = null;
+        }
+        if (session.tickIntervalId) {
+          clearInterval(session.tickIntervalId);
+          session.tickIntervalId = null;
+        }
+      }
+
+      function tickSession() {
+        session.remainingMs = Math.max(0, session.intervalEndTime - Date.now());
+        updateActiveScreenUI();
+        if (session.remainingMs <= 0) {
+          advanceInterval(false);
+        }
+      }
+
+      function advanceInterval(wasSkipped) {
+        const current = session.routine.intervals[session.intervalIndex];
+        session.completedIntervalsMs += ((current.minutes * 60) + current.seconds) * 1000;
+
+        const isLast = session.intervalIndex >= session.routine.intervals.length - 1;
+        if (isLast) {
+          completeSession();
+          return;
+        }
+
+        if (!wasSkipped && state.settings.transitionEnabled) {
+          audio.playTransitionSound(state.settings.transitionSound, false);
+        }
+
+        session.intervalIndex += 1;
+        startCurrentInterval();
+      }
+
+      function pauseSession() {
+        if (session.status !== 'running') return;
+        session.remainingMs = Math.max(0, session.intervalEndTime - Date.now());
+        session.status = 'paused';
+        stopTimerLoops();
+        audio.pauseMusic();
+        releaseWakeLock();
+        updateActiveScreenUI();
+      }
+
+      function resumeSession() {
+        if (session.status !== 'paused') return;
+        audio.unlock();
+        session.intervalEndTime = Date.now() + session.remainingMs;
+        session.status = 'running';
+        audio.resumeMusic();
+        requestWakeLock();
+        updateActiveScreenUI();
+        startTimerLoops();
+      }
+
+      function stopSession() {
+        stopTimerLoops();
+        audio.stopMusic();
+        releaseWakeLock();
+        session.status = 'idle';
+        exitMeditationScreen();
+      }
+
+      function completeSession() {
+        stopTimerLoops();
+        if (state.settings.transitionEnabled) {
+          audio.playTransitionSound(state.settings.transitionSound, true);
+        }
+        audio.stopMusic();
+        releaseWakeLock();
+        session.status = 'idle';
+        exitMeditationScreen();
+        showToast(t().toasts.sessionComplete);
+      }
+
+      function enterMeditationScreen() {
+        document.getElementById('appShell').classList.add('session-active');
+        document.getElementById('topBar').classList.add('hidden');
+        document.getElementById('bottomNav').classList.add('hidden');
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.getElementById('meditationScreen').classList.add('active');
+      }
+
+      function exitMeditationScreen() {
+        document.getElementById('appShell').classList.remove('session-active');
+        document.getElementById('topBar').classList.remove('hidden');
+        document.getElementById('bottomNav').classList.remove('hidden');
+        document.getElementById('meditationScreen').classList.remove('active');
+        switchTab('timer');
+      }
+
+      function updateActiveScreenUI() {
+        if (!session.routine) return;
+        const dict = t();
+        const current = session.routine.intervals[session.intervalIndex];
+        const next = session.routine.intervals[session.intervalIndex + 1];
+
+        document.getElementById('activeIntervalName').textContent = getIntervalDisplayName(current);
+        const countdownEl = document.getElementById('activeCountdown');
+        countdownEl.textContent = formatTime(session.remainingMs / 1000);
+        countdownEl.classList.toggle('paused', session.status === 'paused');
+
+        document.getElementById('activeNextInterval').textContent = next
+          ? dict.nextPrefix + getIntervalDisplayName(next)
+          : dict.finish;
+
+        const currentDurMs = ((current.minutes * 60) + current.seconds) * 1000;
+        const elapsedInCurrent = Math.max(0, currentDurMs - session.remainingMs);
+        const totalElapsedMs = Math.min(session.totalSessionMs, session.completedIntervalsMs + elapsedInCurrent);
+        const totalRemainingMs = Math.max(0, session.totalSessionMs - totalElapsedMs);
+        const pct = session.totalSessionMs > 0 ? (totalElapsedMs / session.totalSessionMs) * 100 : 0;
+
+        document.getElementById('sessionProgressFill').style.width = pct.toFixed(2) + '%';
+        document.getElementById('sessionProgressBar').setAttribute('aria-valuenow', String(Math.round(pct)));
+        document.getElementById('sessionProgressText').innerHTML =
+          dict.remainingOf(
+            `<span class="ltr-num">${formatTime(totalRemainingMs / 1000)}</span>`,
+            `<span class="ltr-num">${formatTime(session.totalSessionMs / 1000)}</span>`
+          );
+
+        document.getElementById('btnPauseResume').textContent =
+          session.status === 'paused' ? dict.resume : dict.pause;
+        document.getElementById('btnSkipInterval').textContent = dict.skipInterval;
+        document.getElementById('btnStopSession').textContent = dict.stopSession;
+      }
+
+      /* ======================================================================
+         8. UI Rendering & Language Application
+         ====================================================================== */
+      function applyLanguage() {
+        const dict = t();
+        const isFa = state.lang === 'fa';
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = isFa ? 'rtl' : 'ltr';
+        document.title = dict.appTitle;
+
+        document.getElementById('brandTitle').textContent = dict.brand;
+        document.getElementById('btnLangToggle').textContent = dict.langBtn;
+
+        document.getElementById('navTimerLabel').textContent = dict.navTimer;
+        document.getElementById('navRoutinesLabel').textContent = dict.navRoutines;
+        document.getElementById('navSoundLabel').textContent = dict.navSound;
+
+        document.getElementById('btnStartSession').textContent = dict.start;
+
+        document.getElementById('routinesPageTitle').textContent = dict.routinesTitle;
+        document.getElementById('btnNewRoutine').textContent = dict.newRoutineBtn;
+        document.getElementById('lblSelectedRoutine').textContent = dict.selectedRoutine;
+        document.getElementById('lblRoutineName').textContent = dict.routineName;
+        document.getElementById('editRoutineName').placeholder = dict.routineNamePlaceholder;
+        document.getElementById('lblRoutineTrack').textContent = dict.routineTrack;
+        document.getElementById('lblIntervals').textContent = dict.intervals;
+        document.getElementById('btnAddInterval').textContent = dict.addInterval;
+        document.getElementById('btnDeleteRoutine').title = dict.delete;
+
+        document.getElementById('soundPageTitle').textContent = dict.soundTitle;
+        document.getElementById('lblBgMusic').textContent = dict.bgMusic;
+        document.getElementById('lblMusicVolume').textContent = dict.musicVolume;
+        document.getElementById('lblUploadAudio').textContent = dict.uploadAudio;
+        document.getElementById('lblTransitionSound').textContent = dict.transitionSound;
+        document.getElementById('lblTransitionVolume').textContent = dict.transitionVolume;
+        document.getElementById('btnPreviewSound').textContent = dict.preview;
+
+        const soundSelect = document.getElementById('transitionSoundSelect');
+        soundSelect.innerHTML = '';
+        Object.entries(dict.sounds).forEach(([key, label]) => {
+          const opt = document.createElement('option');
+          opt.value = key;
+          opt.textContent = label;
+          if (key === state.settings.transitionSound) opt.selected = true;
+          soundSelect.appendChild(opt);
+        });
+      }
+
+      function switchTab(tabName) {
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tabName);
+        });
+        document.getElementById('viewTimer').classList.toggle('active', tabName === 'timer');
+        document.getElementById('viewRoutines').classList.toggle('active', tabName === 'routines');
+        document.getElementById('viewSound').classList.toggle('active', tabName === 'sound');
+      }
+
+      function renderAll() {
+        applyLanguage();
+        renderTimerView();
+        renderRoutinesView();
+        renderSoundView();
+        if (session.status !== 'idle') {
+          updateActiveScreenUI();
+        }
+      }
+
+      function renderTimerView() {
+        const dict = t();
+        const select = document.getElementById('timerRoutineSelect');
+        select.innerHTML = '';
+        state.routines.forEach(r => {
+          const opt = document.createElement('option');
+          opt.value = r.id;
+          opt.textContent = getRoutineDisplayName(r);
+          if (r.id === state.activeRoutineId) opt.selected = true;
+          select.appendChild(opt);
+        });
+
+        const routine = getActiveRoutine();
+        document.getElementById('readyRoutineName').textContent = getRoutineDisplayName(routine);
+        document.getElementById('readyTotalTime').textContent = formatTime(getRoutineDurationSeconds(routine));
+        document.getElementById('readyIntervalCount').textContent = dict.intervalCount(routine.intervals.length);
+
+        const track = savedTracks.find(tr => tr.id === routine.trackId);
+        document.getElementById('readyMusicName').textContent =
+          dict.bgMusicPrefix + (track ? track.name : dict.none);
+
+        const list = document.getElementById('readyIntervalList');
+        list.innerHTML = '';
+        routine.intervals.forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'interval-preview-item';
+          row.innerHTML =
+            `<span>${idx + 1}. ${escapeHtml(getIntervalDisplayName(item))}</span>` +
+            `<span class="dur ltr-num">${formatTime((item.minutes * 60) + item.seconds)}</span>`;
+          list.appendChild(row);
+        });
+      }
+
+      function renderRoutinesView() {
+        const dict = t();
+        const select = document.getElementById('editRoutineSelect');
+        select.innerHTML = '';
+        state.routines.forEach(r => {
+          const opt = document.createElement('option');
+          opt.value = r.id;
+          opt.textContent = getRoutineDisplayName(r);
+          if (r.id === state.activeRoutineId) opt.selected = true;
+          select.appendChild(opt);
+        });
+
+        const routine = getActiveRoutine();
+        document.getElementById('editRoutineName').value = getRoutineDisplayName(routine);
+        document.getElementById('btnDeleteRoutine').disabled = state.routines.length <= 1;
+
+        const trackSelect = document.getElementById('editRoutineTrack');
+        trackSelect.innerHTML = `<option value="">${escapeHtml(dict.none)}</option>`;
+        savedTracks.forEach(tr => {
+          const opt = document.createElement('option');
+          opt.value = tr.id;
+          opt.textContent = tr.name;
+          if (tr.id === routine.trackId) opt.selected = true;
+          trackSelect.appendChild(opt);
+        });
+
+        document.getElementById('editRoutineTotal').innerHTML =
+          dict.totalPrefix + `<span class="ltr-num">${formatTime(getRoutineDurationSeconds(routine))}</span>`;
+
+        const container = document.getElementById('intervalsContainer');
+        container.innerHTML = '';
+
+        routine.intervals.forEach((interval, idx) => {
+          const card = document.createElement('div');
+          card.className = 'interval-card';
+
+          card.innerHTML = `
+            <div class="interval-card-top">
+              <span class="interval-index">${idx + 1}</span>
+              <input type="text" class="input interval-name-input" value="${escapeHtml(getIntervalDisplayName(interval))}" placeholder="${escapeHtml(dict.intervalNamePlaceholder)}" maxlength="50" />
+            </div>
+            <div class="interval-card-bottom">
+              <div class="time-inputs">
+                <label class="time-field">
+                  <input type="number" class="interval-min-input ltr-num" min="0" max="180" inputmode="numeric" value="${interval.minutes}" />
+                  <span>${escapeHtml(dict.minShort)}</span>
+                </label>
+                <label class="time-field">
+                  <input type="number" class="interval-sec-input ltr-num" min="0" max="59" inputmode="numeric" value="${interval.seconds}" />
+                  <span>${escapeHtml(dict.secShort)}</span>
+                </label>
+              </div>
+              <div class="interval-actions">
+                <button class="btn-icon btn-move-up" ${idx === 0 ? 'disabled' : ''} title="${escapeHtml(dict.moveUp)}">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+                </button>
+                <button class="btn-icon btn-move-down" ${idx === routine.intervals.length - 1 ? 'disabled' : ''} title="${escapeHtml(dict.moveDown)}">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <button class="btn-icon danger btn-del-interval" ${routine.intervals.length <= 1 ? 'disabled' : ''} title="${escapeHtml(dict.delete)}">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+          `;
+
+          card.querySelector('.interval-name-input').addEventListener('input', (e) => {
+            interval.name = e.target.value;
+            interval.customName = true;
+            saveState();
+            renderTimerView();
+          });
+
+          card.querySelector('.interval-min-input').addEventListener('change', (e) => {
+            interval.minutes = Math.max(0, Math.min(180, parseInt(e.target.value, 10) || 0));
+            e.target.value = interval.minutes;
+            saveState();
+            document.getElementById('editRoutineTotal').innerHTML =
+              t().totalPrefix + `<span class="ltr-num">${formatTime(getRoutineDurationSeconds(routine))}</span>`;
+            renderTimerView();
+          });
+
+          card.querySelector('.interval-sec-input').addEventListener('change', (e) => {
+            interval.seconds = Math.max(0, Math.min(59, parseInt(e.target.value, 10) || 0));
+            e.target.value = interval.seconds;
+            saveState();
+            document.getElementById('editRoutineTotal').innerHTML =
+              t().totalPrefix + `<span class="ltr-num">${formatTime(getRoutineDurationSeconds(routine))}</span>`;
+            renderTimerView();
+          });
+
+          card.querySelector('.btn-move-up').addEventListener('click', () => {
+            if (idx > 0) {
+              [routine.intervals[idx - 1], routine.intervals[idx]] = [routine.intervals[idx], routine.intervals[idx - 1]];
+              saveState();
+              renderAll();
+            }
+          });
+
+          card.querySelector('.btn-move-down').addEventListener('click', () => {
+            if (idx < routine.intervals.length - 1) {
+              [routine.intervals[idx], routine.intervals[idx + 1]] = [routine.intervals[idx + 1], routine.intervals[idx]];
+              saveState();
+              renderAll();
+            }
+          });
+
+          card.querySelector('.btn-del-interval').addEventListener('click', () => {
+            if (routine.intervals.length <= 1) return;
+            routine.intervals.splice(idx, 1);
+            saveState();
+            renderAll();
+          });
+
+          container.appendChild(card);
+        });
+      }
+
+      function renderSoundView() {
+        const dict = t();
+        document.getElementById('musicVolumeSlider').value = state.settings.musicVolume;
+        document.getElementById('musicVolumeLabel').textContent = state.settings.musicVolume + '%';
+
+        document.getElementById('transitionEnabledToggle').checked = state.settings.transitionEnabled;
+        document.getElementById('transitionSoundSelect').value = state.settings.transitionSound;
+        document.getElementById('transitionVolumeSlider').value = state.settings.transitionVolume;
+        document.getElementById('transitionVolumeLabel').textContent = state.settings.transitionVolume + '%';
+
+        const list = document.getElementById('trackList');
+        list.innerHTML = '';
+
+        if (savedTracks.length === 0) {
+          const empty = document.createElement('p');
+          empty.style.cssText = 'margin:4px 0 0; font-size:13px; color:var(--text-secondary); text-align:center;';
+          empty.textContent = dict.noTracks;
+          list.appendChild(empty);
+          return;
+        }
+
+        savedTracks.forEach(track => {
+          const item = document.createElement('div');
+          item.className = 'track-item';
+          item.innerHTML = `
+            <div class="track-info">
+              <div class="track-name">${escapeHtml(track.name)}</div>
+              <div class="track-meta ltr-num">${formatBytes(track.size)}</div>
+            </div>
+            <button class="btn-icon danger" title="${escapeHtml(dict.delete)}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+            </button>
+          `;
+
+          item.querySelector('button').addEventListener('click', async () => {
+            const ok = await showConfirm(
+              t().modals.deleteTrackTitle,
+              t().modals.deleteTrackMsg(track.name),
+              t().delete
+            );
+            if (!ok) return;
+            await deleteTrackFromDB(track.id);
+            savedTracks = savedTracks.filter(tr => tr.id !== track.id);
+            state.routines.forEach(r => {
+              if (r.trackId === track.id) r.trackId = '';
+            });
+            saveState();
+            renderAll();
+            showToast(t().toasts.trackDeleted);
+          });
+
+          list.appendChild(item);
+        });
+      }
+
+      /* ======================================================================
+         9. Event Listeners
+         ====================================================================== */
+      document.getElementById('btnLangToggle').addEventListener('click', () => {
+        state.lang = state.lang === 'fa' ? 'en' : 'fa';
+        saveState();
+        renderAll();
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('timerRoutineSelect').addEventListener('change', (e) => {
+        state.activeRoutineId = e.target.value;
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('editRoutineSelect').addEventListener('change', (e) => {
+        state.activeRoutineId = e.target.value;
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('editRoutineName').addEventListener('input', (e) => {
+        const routine = getActiveRoutine();
+        routine.name = e.target.value;
+        routine.customName = true;
+        saveState();
+        renderTimerView();
+        const opt = document.querySelector(`#editRoutineSelect option[value="${routine.id}"]`);
+        if (opt) opt.textContent = getRoutineDisplayName(routine);
+      });
+
+      document.getElementById('editRoutineTrack').addEventListener('change', (e) => {
+        const routine = getActiveRoutine();
+        routine.trackId = e.target.value;
+        saveState();
+        renderTimerView();
+      });
+
+      document.getElementById('btnNewRoutine').addEventListener('click', () => {
+        const newRoutine = {
+          id: uid(),
+          name: t().defaults.newRoutine(state.routines.length + 1),
+          customName: true,
+          trackId: '',
+          intervals: [
+            { id: uid(), name: t().defaults.i1, customName: true, minutes: 5, seconds: 0 }
+          ]
+        };
+        state.routines.push(newRoutine);
+        state.activeRoutineId = newRoutine.id;
+        saveState();
+        renderAll();
+        showToast(t().toasts.routineCreated);
+      });
+
+      document.getElementById('btnDeleteRoutine').addEventListener('click', async () => {
+        if (state.routines.length <= 1) return;
+        const routine = getActiveRoutine();
+        const ok = await showConfirm(
+          t().modals.deleteRoutineTitle,
+          t().modals.deleteRoutineMsg(getRoutineDisplayName(routine)),
+          t().delete
+        );
+        if (!ok) return;
+        state.routines = state.routines.filter(r => r.id !== routine.id);
+        state.activeRoutineId = state.routines[0].id;
+        saveState();
+        renderAll();
+        showToast(t().toasts.routineDeleted);
+      });
+
+      document.getElementById('btnAddInterval').addEventListener('click', () => {
+        const routine = getActiveRoutine();
+        routine.intervals.push({
+          id: uid(),
+          name: t().defaults.newInterval(routine.intervals.length + 1),
+          customName: true,
+          minutes: 3,
+          seconds: 0
+        });
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('musicVolumeSlider').addEventListener('input', (e) => {
+        const val = parseInt(e.target.value, 10);
+        state.settings.musicVolume = val;
+        document.getElementById('musicVolumeLabel').textContent = val + '%';
+        audio.setMusicVolume(val);
+        saveState();
+      });
+
+      document.getElementById('transitionEnabledToggle').addEventListener('change', (e) => {
+        state.settings.transitionEnabled = e.target.checked;
+        saveState();
+      });
+
+      document.getElementById('transitionSoundSelect').addEventListener('change', (e) => {
+        state.settings.transitionSound = e.target.value;
+        saveState();
+      });
+
+      document.getElementById('transitionVolumeSlider').addEventListener('input', (e) => {
+        const val = parseInt(e.target.value, 10);
+        state.settings.transitionVolume = val;
+        document.getElementById('transitionVolumeLabel').textContent = val + '%';
+        audio.setTransitionVolume(val);
+        saveState();
+      });
+
+      document.getElementById('btnPreviewSound').addEventListener('click', () => {
+        audio.unlock();
+        audio.setTransitionVolume(state.settings.transitionVolume);
+        audio.playTransitionSound(state.settings.transitionSound, false);
+      });
+
+      document.getElementById('audioFileInput').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const saved = await saveTrackToDB(file);
+          savedTracks.push({ id: saved.id, name: saved.name, type: saved.type, size: saved.size });
+          const routine = getActiveRoutine();
+          if (!routine.trackId) {
+            routine.trackId = saved.id;
+            saveState();
+          }
+          renderAll();
+          showToast(t().toasts.trackSaved);
+        } catch (_) {
+          showToast(t().toasts.trackSaveError);
+        } finally {
+          e.target.value = '';
+        }
+      });
+
+      document.getElementById('btnStartSession').addEventListener('click', startSession);
+
+      document.getElementById('btnPauseResume').addEventListener('click', () => {
+        if (session.status === 'running') {
+          pauseSession();
+        } else if (session.status === 'paused') {
+          resumeSession();
+        }
+      });
+
+      document.getElementById('btnSkipInterval').addEventListener('click', () => {
+        if (session.status === 'running' || session.status === 'paused') {
+          advanceInterval(true);
+        }
+      });
+
+      document.getElementById('btnStopSession').addEventListener('click', stopSession);
+
+      /* ======================================================================
+         10. Initialization
+         ====================================================================== */
+      async function init() {
+        try {
+          savedTracks = await listTracksFromDB();
+        } catch (_) {
+          savedTracks = [];
+        }
+        renderAll();
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
