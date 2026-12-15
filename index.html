@@ -6,25 +6,28 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="آرامش" />
-  <meta name="theme-color" content="#0f1215" />
+  <meta name="theme-color" content="#0d1117" />
   <title>آرامش — تایمر مدیتیشن</title>
+  <!-- Minimalist Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%235e9e8c' stop-opacity='0.32'/%3E%3Cstop offset='100%25' stop-color='%230d1117' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='%230d1117'/%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='90' r='58' fill='none' stroke='%236da898' stroke-width='2.2' stroke-opacity='0.28'/%3E%3Ccircle cx='90' cy='90' r='39' fill='none' stroke='%236da898' stroke-width='2.6' stroke-opacity='0.55'/%3E%3Ccircle cx='90' cy='90' r='21' fill='none' stroke='%238bc4b4' stroke-width='2.8' stroke-opacity='0.82'/%3E%3Ccircle cx='90' cy='90' r='7.5' fill='%23d7efe8'/%3E%3C/svg%3E" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
   <style>
     /* ==========================================================================
        Design Tokens & Base Reset
        ========================================================================== */
     :root {
-      --bg-base: #0f1215;
-      --bg-surface: #171c21;
-      --bg-elevated: #1f262d;
-      --border-subtle: #28313a;
-      --accent: #8fb3a9;
-      --accent-soft: rgba(143, 179, 169, 0.14);
-      --accent-hover: #a0c2b8;
-      --text-primary: #e8edf0;
-      --text-secondary: #93a0aa;
-      --text-muted: #697580;
-      --danger: #d17474;
-      --danger-soft: rgba(209, 116, 116, 0.14);
+      --bg-base: #0d1117;
+      --bg-surface: #141922;
+      --bg-elevated: #1c2330;
+      --border-subtle: #273142;
+      --accent: #6da898;
+      --accent-soft: rgba(109, 168, 152, 0.15);
+      --accent-hover: #82bbae;
+      --text-primary: #e8edf2;
+      --text-secondary: #92a0ae;
+      --text-muted: #647282;
+      --danger: #d47474;
+      --danger-soft: rgba(212, 116, 116, 0.14);
       --radius-sm: 10px;
       --radius-md: 16px;
       --radius-lg: 24px;
@@ -46,7 +49,7 @@
       height: 100%;
       background-color: var(--bg-base);
       color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Arabic", "SF Pro Text", "Geeza Pro", Tahoma, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Arabic", "SF Pro Text", "Vazirmatn", "Geeza Pro", Tahoma, sans-serif;
       font-size: 16px;
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
@@ -226,7 +229,7 @@
     .select {
       appearance: none;
       -webkit-appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2393a0aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2392a0ae' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 12px center;
       padding-inline-end: 36px;
@@ -258,7 +261,7 @@
 
     .btn-primary {
       background: var(--accent);
-      color: #0d1412;
+      color: #0b1210;
       font-weight: 600;
     }
 
@@ -281,7 +284,7 @@
     .btn-danger {
       background: var(--danger-soft);
       color: var(--danger);
-      border: 1px solid rgba(209, 116, 116, 0.25);
+      border: 1px solid rgba(212, 116, 116, 0.25);
     }
 
     .btn-icon {
@@ -353,7 +356,7 @@
       font-size: 18px;
       border-radius: var(--radius-full);
       margin-top: 6px;
-      box-shadow: 0 8px 28px rgba(143, 179, 169, 0.18);
+      box-shadow: 0 8px 28px rgba(109, 168, 152, 0.2);
     }
 
     .interval-preview-list {
@@ -702,7 +705,7 @@
       left: 0;
       right: 0;
       bottom: 0;
-      background: rgba(15, 18, 21, 0.92);
+      background: rgba(13, 17, 23, 0.92);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid var(--border-subtle);
@@ -919,6 +922,19 @@
 
         <button id="btnAddInterval" class="btn btn-secondary btn-full" style="margin-top: 12px;"></button>
       </div>
+
+      <!-- Backup & Restore Card -->
+      <div class="card card-stack">
+        <div class="section-label" style="margin:0;" id="lblBackupTitle"></div>
+        <div class="meditation-controls-row" style="max-width: 100%;">
+          <button id="btnExportBackup" class="btn btn-secondary" style="font-size: 14px; padding: 0 12px;"></button>
+          <label class="btn btn-secondary" style="font-size: 14px; padding: 0 12px; cursor: pointer;">
+            <span id="lblRestoreBackup"></span>
+            <input type="file" id="restoreFileInput" accept=".json,application/json" style="display: none;" />
+          </label>
+        </div>
+        <p id="backupHelperNote" style="margin: 0; font-size: 12px; color: var(--text-secondary); line-height: 1.6;"></p>
+      </div>
     </section>
 
     <!-- ======================================================================
@@ -933,12 +949,25 @@
       <div class="card card-stack">
         <div class="section-label" style="margin:0;" id="lblBgMusic"></div>
 
+        <div class="row">
+          <select id="soundRoutineTrackSelect" class="select"></select>
+          <button id="btnPreviewMusic" class="btn btn-secondary" style="flex-shrink:0;"></button>
+        </div>
+
         <div class="slider-group">
           <div class="slider-header">
             <span id="lblMusicVolume"></span>
             <span class="slider-value ltr-num" id="musicVolumeLabel">50%</span>
           </div>
           <input type="range" id="musicVolumeSlider" min="0" max="100" value="50" />
+        </div>
+
+        <div class="row">
+          <span style="font-size: 14px;" id="lblAutoLoop"></span>
+          <label class="toggle">
+            <input type="checkbox" id="autoLoopToggle" checked />
+            <span class="toggle-slider"></span>
+          </label>
         </div>
 
         <label class="file-upload-label">
@@ -1018,8 +1047,81 @@
       'use strict';
 
       /* ======================================================================
+         0. Dynamic 180x180 PNG Apple Touch Icon Generator (Offscreen Canvas)
+         ====================================================================== */
+      function generateAppleTouchIcon() {
+        try {
+          const size = 180;
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+
+          // Deep calming dark slate background
+          ctx.fillStyle = '#0d1117';
+          ctx.fillRect(0, 0, size, size);
+
+          // Subtle radial ambient glow in soft sage/teal
+          const glow = ctx.createRadialGradient(size / 2, size / 2, 6, size / 2, size / 2, size * 0.56);
+          glow.addColorStop(0, 'rgba(94, 158, 140, 0.34)');
+          glow.addColorStop(0.55, 'rgba(94, 158, 140, 0.11)');
+          glow.addColorStop(1, 'rgba(13, 17, 23, 0)');
+          ctx.fillStyle = glow;
+          ctx.fillRect(0, 0, size, size);
+
+          // Minimalist concentric meditation ripples / breathing rings
+          const rings = [
+            { r: 60, width: 2.2, color: 'rgba(109, 168, 152, 0.28)' },
+            { r: 41, width: 2.6, color: 'rgba(109, 168, 152, 0.56)' },
+            { r: 22, width: 2.8, color: 'rgba(143, 198, 182, 0.85)' }
+          ];
+          rings.forEach(ring => {
+            ctx.beginPath();
+            ctx.arc(size / 2, size / 2, ring.r, 0, Math.PI * 2);
+            ctx.strokeStyle = ring.color;
+            ctx.lineWidth = ring.width;
+            ctx.stroke();
+          });
+
+          // Soft luminous center dot
+          const dotGlow = ctx.createRadialGradient(size / 2, size / 2, 1, size / 2, size / 2, 14);
+          dotGlow.addColorStop(0, 'rgba(225, 246, 240, 0.98)');
+          dotGlow.addColorStop(0.5, 'rgba(143, 198, 182, 0.55)');
+          dotGlow.addColorStop(1, 'rgba(143, 198, 182, 0)');
+          ctx.fillStyle = dotGlow;
+          ctx.beginPath();
+          ctx.arc(size / 2, size / 2, 14, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(size / 2, size / 2, 6.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#e1f6f0';
+          ctx.fill();
+
+          const dataUrl = canvas.toDataURL('image/png');
+          let link = document.getElementById('appleTouchIcon');
+          if (!link) {
+            link = document.createElement('link');
+            link.id = 'appleTouchIcon';
+            link.rel = 'apple-touch-icon';
+            link.sizes = '180x180';
+            document.head.appendChild(link);
+          }
+          link.href = dataUrl;
+        } catch (_) {}
+      }
+      generateAppleTouchIcon();
+
+      /* ======================================================================
          1. Internationalization (FA / EN)
          ====================================================================== */
+      const BUILTIN_TRACKS = [
+        { id: 'builtin:drone', key: 'drone' },
+        { id: 'builtin:rain', key: 'rain' },
+        { id: 'builtin:ocean', key: 'ocean' }
+      ];
+
       const I18N = {
         fa: {
           appTitle: 'آرامش — تایمر مدیتیشن',
@@ -1036,7 +1138,14 @@
           finish: 'پایان جلسه',
           nextPrefix: 'بعدی: ',
           bgMusicPrefix: 'موسیقی پس‌زمینه: ',
-          none: 'بدون موسیقی',
+          none: 'بدون صدا',
+          groupBuiltin: 'صداهای پیش‌فرض (آفلاین)',
+          groupUploaded: 'فایل‌های صوتی شما',
+          builtins: {
+            drone: 'طنین آرامش (پیش‌فرض)',
+            rain: 'باران ملایم',
+            ocean: 'امواج اقیانوس'
+          },
           intervalCount: (n) => `${n} مرحله`,
           remainingOf: (rem, tot) => `${rem} باقی‌مانده از ${tot}`,
           routinesTitle: 'برنامه‌ها',
@@ -1055,14 +1164,20 @@
           moveDown: 'انتقال به پایین',
           delete: 'حذف',
           cancel: 'انصراف',
+          backupTitle: 'پشتیبان‌گیری و بازیابی',
+          exportBackup: 'پشتیبان‌گیری (ذخیره فایل)',
+          restoreBackup: 'بازیابی از فایل',
+          backupNote: 'برنامه‌های مدیتیشن و تنظیمات ذخیره می‌شوند. فایل‌های صوتی شخصی فقط روی همین دستگاه می‌مانند و در گوشی جدید باید دوباره افزوده شوند.',
           soundTitle: 'صدا و موسیقی',
           bgMusic: 'موسیقی پس‌زمینه',
           musicVolume: 'صدای موسیقی',
+          autoLoop: 'تکرار خودکار در طول جلسه',
           uploadAudio: 'افزودن فایل صوتی (MP3, M4A, WAV)',
-          noTracks: 'هنوز فایل صوتی اضافه نشده است.',
+          noTracks: 'هنوز فایل صوتی شخصی اضافه نشده است.',
           transitionSound: 'صدای تغییر مرحله',
           transitionVolume: 'صدای زنگ تغییر مرحله',
           preview: 'پخش آزمایشی',
+          stopPreview: 'توقف',
           sounds: {
             'singing-bowl': 'کاسه تبتی ملایم',
             'temple-bell': 'زنگ معبد گرم',
@@ -1083,7 +1198,10 @@
             deleteRoutineTitle: 'حذف برنامه',
             deleteRoutineMsg: (name) => `آیا برنامه «${name}» حذف شود؟`,
             deleteTrackTitle: 'حذف فایل صوتی',
-            deleteTrackMsg: (name) => `آیا فایل «${name}» از این دستگاه حذف شود؟`
+            deleteTrackMsg: (name) => `آیا فایل «${name}» از این دستگاه حذف شود؟`,
+            restoreTitle: 'بازیابی نسخه پشتیبان',
+            restoreMsg: 'برنامه‌ها و تنظیمات فعلی با اطلاعات فایل پشتیبان جایگزین می‌شوند. آیا ادامه می‌دهید؟',
+            restoreConfirm: 'بازیابی'
           },
           toasts: {
             saveError: 'ذخیره تنظیمات با خطا مواجه شد',
@@ -1095,7 +1213,13 @@
             routineDeleted: 'برنامه حذف شد',
             trackSaved: 'فایل صوتی روی دستگاه ذخیره شد',
             trackSaveError: 'ذخیره فایل صوتی ناموفق بود',
-            trackDeleted: 'فایل صوتی حذف شد'
+            trackDeleted: 'فایل صوتی حذف شد',
+            selectTrackFirst: 'ابتدا یک موسیقی پس‌زمینه انتخاب کنید',
+            backupSuccess: 'فایل پشتیبان آماده شد',
+            backupError: 'ساخت فایل پشتیبان ناموفق بود',
+            restoreSuccess: 'برنامه‌ها و تنظیمات بازیابی شدند',
+            restoreSuccessFallback: 'بازیابی انجام شد (موسیقی‌های یافت‌نشده روی طنین آرامش تنظیم شدند)',
+            restoreInvalid: 'فایل پشتیبان معتبر نیست'
           }
         },
         en: {
@@ -1114,6 +1238,13 @@
           nextPrefix: 'Next: ',
           bgMusicPrefix: 'Background music: ',
           none: 'None',
+          groupBuiltin: 'Built-in Soundscapes (Offline)',
+          groupUploaded: 'Your Uploaded Audio',
+          builtins: {
+            drone: 'Warm Ambient Drone (Default)',
+            rain: 'Gentle Rain',
+            ocean: 'Ocean Waves'
+          },
           intervalCount: (n) => `${n} ${n === 1 ? 'interval' : 'intervals'}`,
           remainingOf: (rem, tot) => `${rem} remaining of ${tot}`,
           routinesTitle: 'Routines',
@@ -1132,14 +1263,20 @@
           moveDown: 'Move down',
           delete: 'Delete',
           cancel: 'Cancel',
+          backupTitle: 'Backup & Restore',
+          exportBackup: 'Export Backup',
+          restoreBackup: 'Restore from File',
+          backupNote: 'Meditation routines and settings are backed up. Custom uploaded audio files stay local to this device and should be re-uploaded on a new phone.',
           soundTitle: 'Audio',
           bgMusic: 'Background Music',
           musicVolume: 'Music Volume',
+          autoLoop: 'Auto Loop Throughout Session',
           uploadAudio: 'Upload Audio (MP3, M4A, WAV)',
-          noTracks: 'No audio tracks uploaded yet.',
+          noTracks: 'No personal audio tracks uploaded yet.',
           transitionSound: 'Transition Sound',
           transitionVolume: 'Transition Volume',
           preview: 'Preview',
+          stopPreview: 'Stop',
           sounds: {
             'singing-bowl': 'Soft Singing Bowl',
             'temple-bell': 'Warm Temple Bell',
@@ -1160,7 +1297,10 @@
             deleteRoutineTitle: 'Delete Routine',
             deleteRoutineMsg: (name) => `Delete "${name}"?`,
             deleteTrackTitle: 'Delete Audio Track',
-            deleteTrackMsg: (name) => `Remove "${name}" from this device?`
+            deleteTrackMsg: (name) => `Remove "${name}" from this device?`,
+            restoreTitle: 'Restore Backup',
+            restoreMsg: 'Current routines and settings will be replaced with the backup file. Continue?',
+            restoreConfirm: 'Restore'
           },
           toasts: {
             saveError: 'Unable to save settings locally',
@@ -1172,7 +1312,13 @@
             routineDeleted: 'Routine deleted',
             trackSaved: 'Audio saved locally',
             trackSaveError: 'Failed to save audio file',
-            trackDeleted: 'Track deleted'
+            trackDeleted: 'Track deleted',
+            selectTrackFirst: 'Select a background track first',
+            backupSuccess: 'Backup file exported',
+            backupError: 'Failed to create backup',
+            restoreSuccess: 'Routines and settings restored',
+            restoreSuccessFallback: 'Restored (missing custom tracks set to Calm Resonance)',
+            restoreInvalid: 'Invalid backup file'
           }
         }
       };
@@ -1251,7 +1397,7 @@
               id: 'routine_daily',
               name: '',
               customName: false,
-              trackId: '',
+              trackId: 'builtin:drone',
               intervals: [
                 { id: 'def_i1', defaultKey: 'i1', name: '', customName: false, minutes: 5, seconds: 0 },
                 { id: 'def_i2', defaultKey: 'i2', name: '', customName: false, minutes: 2, seconds: 0 },
@@ -1262,6 +1408,7 @@
           ],
           settings: {
             musicVolume: 50,
+            autoLoop: true,
             transitionSound: 'singing-bowl',
             transitionVolume: 70,
             transitionEnabled: true
@@ -1279,9 +1426,18 @@
           }
           parsed.lang = parsed.lang === 'en' ? 'en' : 'fa';
           parsed.settings = Object.assign(
-            { musicVolume: 50, transitionSound: 'singing-bowl', transitionVolume: 70, transitionEnabled: true },
+            {
+              musicVolume: 50,
+              autoLoop: true,
+              transitionSound: 'singing-bowl',
+              transitionVolume: 70,
+              transitionEnabled: true
+            },
             parsed.settings || {}
           );
+          if (typeof parsed.settings.autoLoop !== 'boolean') {
+            parsed.settings.autoLoop = true;
+          }
           if (!parsed.routines.some(r => r.id === parsed.activeRoutineId)) {
             parsed.activeRoutineId = parsed.routines[0].id;
           }
@@ -1313,6 +1469,15 @@
           return t().defaults[interval.defaultKey] || interval.name || t().defaults.untitled;
         }
         return interval.name || t().defaults.untitled;
+      }
+
+      function getTrackDisplayName(trackId) {
+        const dict = t();
+        if (!trackId) return dict.none;
+        const builtin = BUILTIN_TRACKS.find(b => b.id === trackId);
+        if (builtin) return dict.builtins[builtin.key];
+        const uploaded = savedTracks.find(tr => tr.id === trackId);
+        return uploaded ? uploaded.name : dict.none;
       }
 
       function getActiveRoutine() {
@@ -1405,28 +1570,42 @@
       }
 
       /* ======================================================================
-         5. Web Audio API Engine (Background Music + Synthesized Transitions)
+         5. Web Audio API Engine (Bulletproof Infinite Looping + Built-in Soundscapes)
          ====================================================================== */
       class AudioEngine {
         constructor() {
           this.ctx = null;
-          this.musicGain = null;
+          this.bgGain = null;
           this.transitionGain = null;
-          this.musicSource = null;
+
+          // Uploaded track state (Web Audio primary + HTMLAudioElement fallback)
+          this.mode = 'none'; // 'none' | 'builtin' | 'webaudio' | 'htmlaudio'
+          this.activeTrackId = '';
           this.musicBuffer = null;
           this.loadedTrackId = null;
+          this.musicSource = null;
           this.musicOffset = 0;
           this.musicStartTime = 0;
           this.isMusicPlaying = false;
+          this.isPreviewing = false;
+
+          // HTMLAudioElement fallback
+          this.htmlAudio = null;
+          this.htmlAudioUrl = null;
+
+          // Built-in synthesized soundscape nodes
+          this.builtinNodes = [];
+          this.builtinGain = null;
+          this.noiseBuffers = {};
         }
 
         unlock() {
           if (!this.ctx) {
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
             this.ctx = new AudioCtx();
-            this.musicGain = this.ctx.createGain();
+            this.bgGain = this.ctx.createGain();
             this.transitionGain = this.ctx.createGain();
-            this.musicGain.connect(this.ctx.destination);
+            this.bgGain.connect(this.ctx.destination);
             this.transitionGain.connect(this.ctx.destination);
             this.setMusicVolume(state.settings.musicVolume);
             this.setTransitionVolume(state.settings.transitionVolume);
@@ -1436,10 +1615,20 @@
           }
         }
 
+        keepAlive() {
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        }
+
         setMusicVolume(percent) {
-          if (!this.ctx || !this.musicGain) return;
           const vol = Math.max(0, Math.min(1, percent / 100));
-          this.musicGain.gain.setTargetAtTime(vol, this.ctx.currentTime, 0.03);
+          if (this.ctx && this.bgGain) {
+            this.bgGain.gain.setTargetAtTime(vol, this.ctx.currentTime, 0.04);
+          }
+          if (this.htmlAudio) {
+            this.htmlAudio.volume = vol;
+          }
         }
 
         setTransitionVolume(percent) {
@@ -1448,76 +1637,417 @@
           this.transitionGain.gain.setTargetAtTime(vol, this.ctx.currentTime, 0.02);
         }
 
-        async prepareTrack(trackId) {
-          if (!trackId) {
-            this.musicBuffer = null;
-            this.loadedTrackId = null;
-            return false;
+        setLooping(enabled) {
+          if (this.musicSource) {
+            this.musicSource.loop = enabled;
           }
-          if (this.loadedTrackId === trackId && this.musicBuffer) {
-            return true;
+          if (this.htmlAudio) {
+            this.htmlAudio.loop = enabled;
           }
-          const record = await getTrackDataFromDB(trackId);
-          if (!record || !record.data) {
-            this.musicBuffer = null;
-            this.loadedTrackId = null;
-            return false;
-          }
-          this.unlock();
-          const copy = record.data.slice(0);
-          this.musicBuffer = await this.ctx.decodeAudioData(copy);
-          this.loadedTrackId = trackId;
-          return true;
         }
 
-        startMusic(offset = 0) {
-          if (!this.ctx || !this.musicBuffer) return;
-          this.stopMusicNodeOnly();
+        /* ---------------- Noise Buffer Generators (Offline) ---------------- */
+        getNoiseBuffer(type) {
+          if (this.noiseBuffers[type]) return this.noiseBuffers[type];
+          const sr = this.ctx.sampleRate;
+          const length = sr * 6; // 6-second seamless stereo buffer
+          const buffer = this.ctx.createBuffer(2, length, sr);
 
+          for (let ch = 0; ch < 2; ch++) {
+            const out = buffer.getChannelData(ch);
+            if (type === 'pink') {
+              let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+              for (let i = 0; i < length; i++) {
+                const white = Math.random() * 2 - 1;
+                b0 = 0.99886 * b0 + white * 0.0555179;
+                b1 = 0.99332 * b1 + white * 0.0750759;
+                b2 = 0.96900 * b2 + white * 0.1538520;
+                b3 = 0.86650 * b3 + white * 0.3104856;
+                b4 = 0.55000 * b4 + white * 0.5329522;
+                b5 = -0.7616 * b5 - white * 0.0168980;
+                out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.06;
+                b6 = white * 0.115926;
+              }
+            } else {
+              // Brown noise
+              let lastOut = 0;
+              for (let i = 0; i < length; i++) {
+                const white = Math.random() * 2 - 1;
+                out[i] = (lastOut + 0.02 * white) / 1.02;
+                lastOut = out[i];
+                out[i] *= 2.4;
+              }
+            }
+            // Crossfade tail into head for gapless loop
+            const fadeSamples = Math.floor(sr * 0.4);
+            for (let i = 0; i < fadeSamples; i++) {
+              const alpha = i / fadeSamples;
+              const tailIdx = length - fadeSamples + i;
+              out[i] = out[i] * alpha + out[tailIdx] * (1 - alpha);
+            }
+          }
+          this.noiseBuffers[type] = buffer;
+          return buffer;
+        }
+
+        /* ---------------- Built-in Soundscape Synthesis ---------------- */
+        startBuiltinSoundscape(trackId) {
+          this.stopBuiltinSoundscape(true);
+          this.unlock();
+
+          const ctx = this.ctx;
+          const now = ctx.currentTime;
+          const envGain = ctx.createGain();
+          envGain.gain.setValueAtTime(0.0001, now);
+          envGain.gain.linearRampToValueAtTime(1.0, now + 1.4);
+          envGain.connect(this.bgGain);
+          this.builtinGain = envGain;
+
+          const nodes = [envGain];
+
+          if (trackId === 'builtin:drone') {
+            // Warm Ambient Drone: detuned harmonic pad + slow breathing LFO + whisper air
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(460, now);
+            filter.Q.setValueAtTime(0.8, now);
+            filter.connect(envGain);
+            nodes.push(filter);
+
+            const lfo = ctx.createOscillator();
+            const lfoGain = ctx.createGain();
+            lfo.type = 'sine';
+            lfo.frequency.setValueAtTime(0.08, now);
+            lfoGain.gain.setValueAtTime(140, now);
+            lfo.connect(lfoGain);
+            lfoGain.connect(filter.frequency);
+            lfo.start(now);
+            nodes.push(lfo, lfoGain);
+
+            const partials = [
+              { freq: 110.0, type: 'sine', gain: 0.24 },
+              { freq: 110.35, type: 'triangle', gain: 0.08 },
+              { freq: 164.81, type: 'sine', gain: 0.14 },
+              { freq: 220.0, type: 'sine', gain: 0.11 },
+              { freq: 219.6, type: 'sine', gain: 0.07 },
+              { freq: 329.63, type: 'sine', gain: 0.05 }
+            ];
+
+            partials.forEach(p => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = p.type;
+              osc.frequency.setValueAtTime(p.freq, now);
+              g.gain.setValueAtTime(p.gain, now);
+              osc.connect(g);
+              g.connect(filter);
+              osc.start(now);
+              nodes.push(osc, g);
+            });
+
+            // Whisper-soft filtered pink noise air texture
+            const airSrc = ctx.createBufferSource();
+            airSrc.buffer = this.getNoiseBuffer('pink');
+            airSrc.loop = true;
+            const airFilter = ctx.createBiquadFilter();
+            airFilter.type = 'lowpass';
+            airFilter.frequency.setValueAtTime(600, now);
+            const airGain = ctx.createGain();
+            airGain.gain.setValueAtTime(0.08, now);
+            airSrc.connect(airFilter);
+            airFilter.connect(airGain);
+            airGain.connect(envGain);
+            airSrc.start(now);
+            nodes.push(airSrc, airFilter, airGain);
+
+          } else if (trackId === 'builtin:rain') {
+            // Gentle Rain: stereo pink/brown noise through warm low-pass & band-pass filters
+            const pinkSrc = ctx.createBufferSource();
+            pinkSrc.buffer = this.getNoiseBuffer('pink');
+            pinkSrc.loop = true;
+
+            const lp = ctx.createBiquadFilter();
+            lp.type = 'lowpass';
+            lp.frequency.setValueAtTime(1600, now);
+            const bp = ctx.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.setValueAtTime(950, now);
+            bp.Q.setValueAtTime(0.55, now);
+
+            const rainGain = ctx.createGain();
+            rainGain.gain.setValueAtTime(0.52, now);
+
+            // Subtle organic drift LFO
+            const lfo = ctx.createOscillator();
+            const lfoGain = ctx.createGain();
+            lfo.type = 'sine';
+            lfo.frequency.setValueAtTime(0.06, now);
+            lfoGain.gain.setValueAtTime(220, now);
+            lfo.connect(lfoGain);
+            lfoGain.connect(lp.frequency);
+            lfo.start(now);
+
+            pinkSrc.connect(lp);
+            lp.connect(bp);
+            bp.connect(rainGain);
+            rainGain.connect(envGain);
+            pinkSrc.start(now);
+
+            // Soft low-end rain rumble
+            const brownSrc = ctx.createBufferSource();
+            brownSrc.buffer = this.getNoiseBuffer('brown');
+            brownSrc.loop = true;
+            const brownLp = ctx.createBiquadFilter();
+            brownLp.type = 'lowpass';
+            brownLp.frequency.setValueAtTime(320, now);
+            const brownGain = ctx.createGain();
+            brownGain.gain.setValueAtTime(0.22, now);
+            brownSrc.connect(brownLp);
+            brownLp.connect(brownGain);
+            brownGain.connect(envGain);
+            brownSrc.start(now);
+
+            nodes.push(pinkSrc, lp, bp, rainGain, lfo, lfoGain, brownSrc, brownLp, brownGain);
+
+          } else if (trackId === 'builtin:ocean') {
+            // Ocean Waves: deep brown noise modulated by slow breathing wave LFO (~0.1Hz)
+            const waveSrc = ctx.createBufferSource();
+            waveSrc.buffer = this.getNoiseBuffer('brown');
+            waveSrc.loop = true;
+
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(360, now);
+            filter.Q.setValueAtTime(0.7, now);
+
+            const waveGain = ctx.createGain();
+            waveGain.gain.setValueAtTime(0.38, now);
+
+            const waveLfo = ctx.createOscillator();
+            waveLfo.type = 'sine';
+            waveLfo.frequency.setValueAtTime(0.1, now);
+
+            const filterMod = ctx.createGain();
+            filterMod.gain.setValueAtTime(240, now);
+            waveLfo.connect(filterMod);
+            filterMod.connect(filter.frequency);
+
+            const ampMod = ctx.createGain();
+            ampMod.gain.setValueAtTime(0.22, now);
+            waveLfo.connect(ampMod);
+            ampMod.connect(waveGain.gain);
+
+            waveSrc.connect(filter);
+            filter.connect(waveGain);
+            waveGain.connect(envGain);
+
+            waveSrc.start(now);
+            waveLfo.start(now);
+
+            nodes.push(waveSrc, filter, waveGain, waveLfo, filterMod, ampMod);
+          }
+
+          this.builtinNodes = nodes;
+          this.mode = 'builtin';
+          this.activeTrackId = trackId;
+          this.isMusicPlaying = true;
+        }
+
+        stopBuiltinSoundscape(immediate = false) {
+          if (this.builtinGain && this.ctx && !immediate) {
+            const g = this.builtinGain;
+            const nodesToStop = this.builtinNodes;
+            const now = this.ctx.currentTime;
+            try {
+              g.gain.cancelScheduledValues(now);
+              g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), now);
+              g.gain.linearRampToValueAtTime(0.0001, now + 0.35);
+            } catch (_) {}
+            this.builtinGain = null;
+            this.builtinNodes = [];
+            setTimeout(() => this.cleanupNodes(nodesToStop), 400);
+          } else {
+            this.cleanupNodes(this.builtinNodes);
+            this.builtinGain = null;
+            this.builtinNodes = [];
+          }
+        }
+
+        cleanupNodes(nodes) {
+          nodes.forEach(n => {
+            try { if (typeof n.stop === 'function') n.stop(); } catch (_) {}
+            try { if (typeof n.disconnect === 'function') n.disconnect(); } catch (_) {}
+          });
+        }
+
+        /* ---------------- Prepare & Play Any Track (Built-in or Uploaded) ---------------- */
+        async startTrack(trackId) {
+          this.stopMusic(true);
+          if (!trackId) return false;
+
+          this.unlock();
+          this.activeTrackId = trackId;
+
+          if (trackId.startsWith('builtin:')) {
+            this.startBuiltinSoundscape(trackId);
+            return true;
+          }
+
+          // Uploaded track from IndexedDB
+          const record = await getTrackDataFromDB(trackId);
+          if (!record || !record.data) {
+            return false;
+          }
+
+          // Primary: Web Audio API decodeAudioData (using slice(0) so stored buffer is never detached)
+          try {
+            if (this.loadedTrackId !== trackId || !this.musicBuffer) {
+              const copy = record.data.slice(0);
+              this.musicBuffer = await this.ctx.decodeAudioData(copy);
+              this.loadedTrackId = trackId;
+            }
+            this.mode = 'webaudio';
+            this.musicOffset = 0;
+            this.startWebAudioSource(0);
+            return true;
+          } catch (_) {
+            // Fallback: HTMLAudioElement with rock-solid looping
+            return this.startHtmlAudioFallback(record);
+          }
+        }
+
+        startWebAudioSource(offset = 0) {
+          if (!this.ctx || !this.musicBuffer) return;
+          this.stopWebAudioNodeOnly();
+
+          const dur = this.musicBuffer.duration;
+          if (!dur || dur <= 0) return;
+
+          const safeOffset = ((offset % dur) + dur) % dur;
           const source = this.ctx.createBufferSource();
           source.buffer = this.musicBuffer;
-          source.loop = true;
-          source.connect(this.musicGain);
+          source.loop = Boolean(state.settings.autoLoop);
+          source.loopStart = 0;
+          source.loopEnd = dur;
+          source.connect(this.bgGain);
 
-          const safeOffset = offset % this.musicBuffer.duration;
+          // Self-healing watchdog: if source ever ends unexpectedly while actively playing & looping
+          source.onended = () => {
+            if (this.musicSource !== source) return;
+            if (this.isMusicPlaying && state.settings.autoLoop && (session.status === 'running' || this.isPreviewing)) {
+              this.musicOffset = 0;
+              this.startWebAudioSource(0);
+            }
+          };
+
           source.start(0, safeOffset);
-
           this.musicSource = source;
           this.musicOffset = safeOffset;
           this.musicStartTime = this.ctx.currentTime;
           this.isMusicPlaying = true;
         }
 
-        pauseMusic() {
-          if (!this.isMusicPlaying || !this.ctx || !this.musicBuffer) return;
-          const elapsed = this.ctx.currentTime - this.musicStartTime;
-          this.musicOffset = (this.musicOffset + elapsed) % this.musicBuffer.duration;
-          this.stopMusicNodeOnly();
-          this.isMusicPlaying = false;
-        }
-
-        resumeMusic() {
-          if (!this.musicBuffer || this.isMusicPlaying) return;
-          this.unlock();
-          this.startMusic(this.musicOffset);
-        }
-
-        stopMusic() {
-          this.stopMusicNodeOnly();
-          this.musicOffset = 0;
-          this.isMusicPlaying = false;
-        }
-
-        stopMusicNodeOnly() {
+        stopWebAudioNodeOnly() {
           if (this.musicSource) {
-            try {
-              this.musicSource.stop();
-              this.musicSource.disconnect();
-            } catch (_) {}
+            const src = this.musicSource;
             this.musicSource = null;
+            src.onended = null;
+            try { src.stop(); } catch (_) {}
+            try { src.disconnect(); } catch (_) {}
           }
         }
 
+        startHtmlAudioFallback(record) {
+          this.stopHtmlAudioFallback();
+          try {
+            const blob = new Blob([record.data], { type: record.type || 'audio/mpeg' });
+            const url = URL.createObjectURL(blob);
+            const el = new Audio(url);
+            el.loop = Boolean(state.settings.autoLoop);
+            el.playsInline = true;
+            el.volume = Math.max(0, Math.min(1, state.settings.musicVolume / 100));
+
+            el.addEventListener('ended', () => {
+              if (this.isMusicPlaying && state.settings.autoLoop) {
+                el.currentTime = 0;
+                el.play().catch(() => {});
+              }
+            });
+
+            el.addEventListener('timeupdate', () => {
+              if (this.isMusicPlaying && state.settings.autoLoop && el.duration > 0 && el.currentTime >= el.duration - 0.15) {
+                el.currentTime = 0;
+                el.play().catch(() => {});
+              }
+            });
+
+            this.htmlAudio = el;
+            this.htmlAudioUrl = url;
+            this.mode = 'htmlaudio';
+            this.isMusicPlaying = true;
+            el.play().catch(() => {});
+            return true;
+          } catch (_) {
+            return false;
+          }
+        }
+
+        stopHtmlAudioFallback() {
+          if (this.htmlAudio) {
+            try {
+              this.htmlAudio.pause();
+              this.htmlAudio.src = '';
+            } catch (_) {}
+            this.htmlAudio = null;
+          }
+          if (this.htmlAudioUrl) {
+            try { URL.revokeObjectURL(this.htmlAudioUrl); } catch (_) {}
+            this.htmlAudioUrl = null;
+          }
+        }
+
+        pauseMusic() {
+          if (!this.isMusicPlaying) return;
+          this.isMusicPlaying = false;
+
+          if (this.mode === 'builtin') {
+            this.stopBuiltinSoundscape(false);
+          } else if (this.mode === 'webaudio' && this.ctx && this.musicBuffer) {
+            const elapsed = this.ctx.currentTime - this.musicStartTime;
+            const dur = this.musicBuffer.duration;
+            this.musicOffset = (((this.musicOffset + elapsed) % dur) + dur) % dur;
+            this.stopWebAudioNodeOnly();
+          } else if (this.mode === 'htmlaudio' && this.htmlAudio) {
+            this.htmlAudio.pause();
+          }
+        }
+
+        resumeMusic() {
+          if (this.isMusicPlaying || !this.activeTrackId) return;
+          this.unlock();
+
+          if (this.mode === 'builtin') {
+            this.startBuiltinSoundscape(this.activeTrackId);
+          } else if (this.mode === 'webaudio' && this.musicBuffer) {
+            this.startWebAudioSource(this.musicOffset);
+          } else if (this.mode === 'htmlaudio' && this.htmlAudio) {
+            this.isMusicPlaying = true;
+            this.htmlAudio.play().catch(() => {});
+          }
+        }
+
+        stopMusic(immediate = false) {
+          this.isMusicPlaying = false;
+          this.isPreviewing = false;
+          this.stopBuiltinSoundscape(immediate);
+          this.stopWebAudioNodeOnly();
+          this.stopHtmlAudioFallback();
+          this.musicOffset = 0;
+          this.mode = 'none';
+          this.activeTrackId = '';
+        }
+
+        /* ---------------- Synthesized Transition Chimes (Separate GainNode) ---------------- */
         playTransitionSound(soundKey, isCompletion = false) {
           this.unlock();
           if (!this.ctx || !this.transitionGain) return;
@@ -1634,6 +2164,7 @@
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible' && session.status === 'running') {
           requestWakeLock();
+          audio.keepAlive();
         }
       });
 
@@ -1652,6 +2183,13 @@
         tickIntervalId: null
       };
 
+      function stopMusicPreviewIfRunning() {
+        if (audio.isPreviewing) {
+          audio.stopMusic(false);
+          updatePreviewMusicButton();
+        }
+      }
+
       async function startSession() {
         const routine = getActiveRoutine();
         if (!routine || routine.intervals.length === 0) {
@@ -1665,6 +2203,7 @@
           return;
         }
 
+        stopMusicPreviewIfRunning();
         audio.unlock();
 
         session.routine = JSON.parse(JSON.stringify(routine));
@@ -1674,13 +2213,13 @@
 
         if (routine.trackId) {
           try {
-            const loaded = await audio.prepareTrack(routine.trackId);
-            if (loaded) audio.startMusic(0);
+            const ok = await audio.startTrack(routine.trackId);
+            if (!ok) showToast(t().toasts.audioPlayError);
           } catch (_) {
             showToast(t().toasts.audioPlayError);
           }
         } else {
-          audio.stopMusic();
+          audio.stopMusic(true);
         }
 
         enterMeditationScreen();
@@ -1708,7 +2247,10 @@
         };
         session.rafId = requestAnimationFrame(loop);
         session.tickIntervalId = setInterval(() => {
-          if (session.status === 'running') tickSession();
+          if (session.status === 'running') {
+            audio.keepAlive();
+            tickSession();
+          }
         }, 250);
       }
 
@@ -1772,7 +2314,7 @@
 
       function stopSession() {
         stopTimerLoops();
-        audio.stopMusic();
+        audio.stopMusic(false);
         releaseWakeLock();
         session.status = 'idle';
         exitMeditationScreen();
@@ -1783,7 +2325,7 @@
         if (state.settings.transitionEnabled) {
           audio.playTransitionSound(state.settings.transitionSound, true);
         }
-        audio.stopMusic();
+        audio.stopMusic(false);
         releaseWakeLock();
         session.status = 'idle';
         exitMeditationScreen();
@@ -1844,6 +2386,47 @@
       /* ======================================================================
          8. UI Rendering & Language Application
          ====================================================================== */
+      function populateTrackSelect(selectEl, selectedTrackId) {
+        const dict = t();
+        selectEl.innerHTML = '';
+
+        const noneOpt = document.createElement('option');
+        noneOpt.value = '';
+        noneOpt.textContent = dict.none;
+        if (!selectedTrackId) noneOpt.selected = true;
+        selectEl.appendChild(noneOpt);
+
+        const builtinGroup = document.createElement('optgroup');
+        builtinGroup.label = dict.groupBuiltin;
+        BUILTIN_TRACKS.forEach(b => {
+          const opt = document.createElement('option');
+          opt.value = b.id;
+          opt.textContent = dict.builtins[b.key];
+          if (b.id === selectedTrackId) opt.selected = true;
+          builtinGroup.appendChild(opt);
+        });
+        selectEl.appendChild(builtinGroup);
+
+        if (savedTracks.length > 0) {
+          const uploadedGroup = document.createElement('optgroup');
+          uploadedGroup.label = dict.groupUploaded;
+          savedTracks.forEach(tr => {
+            const opt = document.createElement('option');
+            opt.value = tr.id;
+            opt.textContent = tr.name;
+            if (tr.id === selectedTrackId) opt.selected = true;
+            uploadedGroup.appendChild(opt);
+          });
+          selectEl.appendChild(uploadedGroup);
+        }
+      }
+
+      function updatePreviewMusicButton() {
+        const btn = document.getElementById('btnPreviewMusic');
+        if (!btn) return;
+        btn.textContent = audio.isPreviewing ? t().stopPreview : t().preview;
+      }
+
       function applyLanguage() {
         const dict = t();
         const isFa = state.lang === 'fa';
@@ -1870,13 +2453,20 @@
         document.getElementById('btnAddInterval').textContent = dict.addInterval;
         document.getElementById('btnDeleteRoutine').title = dict.delete;
 
+        document.getElementById('lblBackupTitle').textContent = dict.backupTitle;
+        document.getElementById('btnExportBackup').textContent = dict.exportBackup;
+        document.getElementById('lblRestoreBackup').textContent = dict.restoreBackup;
+        document.getElementById('backupHelperNote').textContent = dict.backupNote;
+
         document.getElementById('soundPageTitle').textContent = dict.soundTitle;
         document.getElementById('lblBgMusic').textContent = dict.bgMusic;
         document.getElementById('lblMusicVolume').textContent = dict.musicVolume;
+        document.getElementById('lblAutoLoop').textContent = dict.autoLoop;
         document.getElementById('lblUploadAudio').textContent = dict.uploadAudio;
         document.getElementById('lblTransitionSound').textContent = dict.transitionSound;
         document.getElementById('lblTransitionVolume').textContent = dict.transitionVolume;
         document.getElementById('btnPreviewSound').textContent = dict.preview;
+        updatePreviewMusicButton();
 
         const soundSelect = document.getElementById('transitionSoundSelect');
         soundSelect.innerHTML = '';
@@ -1890,6 +2480,9 @@
       }
 
       function switchTab(tabName) {
+        if (tabName !== 'sound') {
+          stopMusicPreviewIfRunning();
+        }
         document.querySelectorAll('.nav-btn').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.tab === tabName);
         });
@@ -1924,10 +2517,8 @@
         document.getElementById('readyRoutineName').textContent = getRoutineDisplayName(routine);
         document.getElementById('readyTotalTime').textContent = formatTime(getRoutineDurationSeconds(routine));
         document.getElementById('readyIntervalCount').textContent = dict.intervalCount(routine.intervals.length);
-
-        const track = savedTracks.find(tr => tr.id === routine.trackId);
         document.getElementById('readyMusicName').textContent =
-          dict.bgMusicPrefix + (track ? track.name : dict.none);
+          dict.bgMusicPrefix + getTrackDisplayName(routine.trackId);
 
         const list = document.getElementById('readyIntervalList');
         list.innerHTML = '';
@@ -1957,15 +2548,7 @@
         document.getElementById('editRoutineName').value = getRoutineDisplayName(routine);
         document.getElementById('btnDeleteRoutine').disabled = state.routines.length <= 1;
 
-        const trackSelect = document.getElementById('editRoutineTrack');
-        trackSelect.innerHTML = `<option value="">${escapeHtml(dict.none)}</option>`;
-        savedTracks.forEach(tr => {
-          const opt = document.createElement('option');
-          opt.value = tr.id;
-          opt.textContent = tr.name;
-          if (tr.id === routine.trackId) opt.selected = true;
-          trackSelect.appendChild(opt);
-        });
+        populateTrackSelect(document.getElementById('editRoutineTrack'), routine.trackId);
 
         document.getElementById('editRoutineTotal').innerHTML =
           dict.totalPrefix + `<span class="ltr-num">${formatTime(getRoutineDurationSeconds(routine))}</span>`;
@@ -2061,8 +2644,13 @@
 
       function renderSoundView() {
         const dict = t();
+        const routine = getActiveRoutine();
+        populateTrackSelect(document.getElementById('soundRoutineTrackSelect'), routine.trackId);
+        updatePreviewMusicButton();
+
         document.getElementById('musicVolumeSlider').value = state.settings.musicVolume;
         document.getElementById('musicVolumeLabel').textContent = state.settings.musicVolume + '%';
+        document.getElementById('autoLoopToggle').checked = state.settings.autoLoop;
 
         document.getElementById('transitionEnabledToggle').checked = state.settings.transitionEnabled;
         document.getElementById('transitionSoundSelect').value = state.settings.transitionSound;
@@ -2100,10 +2688,14 @@
               t().delete
             );
             if (!ok) return;
+            if (audio.activeTrackId === track.id) {
+              audio.stopMusic(true);
+              updatePreviewMusicButton();
+            }
             await deleteTrackFromDB(track.id);
             savedTracks = savedTracks.filter(tr => tr.id !== track.id);
             state.routines.forEach(r => {
-              if (r.trackId === track.id) r.trackId = '';
+              if (r.trackId === track.id) r.trackId = 'builtin:drone';
             });
             saveState();
             renderAll();
@@ -2154,6 +2746,50 @@
         routine.trackId = e.target.value;
         saveState();
         renderTimerView();
+        renderSoundView();
+      });
+
+      document.getElementById('soundRoutineTrackSelect').addEventListener('change', async (e) => {
+        const routine = getActiveRoutine();
+        routine.trackId = e.target.value;
+        saveState();
+        renderTimerView();
+        populateTrackSelect(document.getElementById('editRoutineTrack'), routine.trackId);
+
+        if (audio.isPreviewing) {
+          if (routine.trackId) {
+            const ok = await audio.startTrack(routine.trackId);
+            audio.isPreviewing = ok;
+          } else {
+            audio.stopMusic(false);
+          }
+          updatePreviewMusicButton();
+        }
+      });
+
+      document.getElementById('btnPreviewMusic').addEventListener('click', async () => {
+        if (audio.isPreviewing) {
+          audio.stopMusic(false);
+          updatePreviewMusicButton();
+          return;
+        }
+        const routine = getActiveRoutine();
+        if (!routine.trackId) {
+          showToast(t().toasts.selectTrackFirst);
+          return;
+        }
+        audio.unlock();
+        try {
+          const ok = await audio.startTrack(routine.trackId);
+          if (ok) {
+            audio.isPreviewing = true;
+            updatePreviewMusicButton();
+          } else {
+            showToast(t().toasts.audioPlayError);
+          }
+        } catch (_) {
+          showToast(t().toasts.audioPlayError);
+        }
       });
 
       document.getElementById('btnNewRoutine').addEventListener('click', () => {
@@ -2161,7 +2797,7 @@
           id: uid(),
           name: t().defaults.newRoutine(state.routines.length + 1),
           customName: true,
-          trackId: '',
+          trackId: 'builtin:drone',
           intervals: [
             { id: uid(), name: t().defaults.i1, customName: true, minutes: 5, seconds: 0 }
           ]
@@ -2202,11 +2838,159 @@
         renderAll();
       });
 
+      /* ---------------- Backup & Restore Handlers ---------------- */
+      document.getElementById('btnExportBackup').addEventListener('click', async () => {
+        try {
+          const payload = {
+            app: 'stillness-aramesh',
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            data: {
+              lang: state.lang,
+              activeRoutineId: state.activeRoutineId,
+              routines: state.routines,
+              settings: state.settings
+            }
+          };
+
+          const jsonText = JSON.stringify(payload, null, 2);
+          const dateStr = new Date().toISOString().slice(0, 10);
+          const fileName = `aramesh-backup-${dateStr}.json`;
+          const blob = new Blob([jsonText], { type: 'application/json' });
+
+          // Prefer Web Share API with File on iOS Safari / Home Screen PWA
+          if (typeof navigator.share === 'function' && typeof File === 'function') {
+            const file = new File([blob], fileName, { type: 'application/json' });
+            if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+              try {
+                await navigator.share({
+                  files: [file],
+                  title: t().backupTitle
+                });
+                showToast(t().toasts.backupSuccess);
+                return;
+              } catch (shareErr) {
+                if (shareErr && shareErr.name === 'AbortError') return;
+                // Fall through to standard Blob download
+              }
+            }
+          }
+
+          // Standard Blob download fallback
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          showToast(t().toasts.backupSuccess);
+        } catch (_) {
+          showToast(t().toasts.backupError);
+        }
+      });
+
+      document.getElementById('restoreFileInput').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          const backupData = (parsed && parsed.data && Array.isArray(parsed.data.routines))
+            ? parsed.data
+            : (parsed && Array.isArray(parsed.routines) ? parsed : null);
+
+          if (!backupData || backupData.routines.length === 0) {
+            showToast(t().toasts.restoreInvalid);
+            return;
+          }
+
+          const validRoutines = backupData.routines.every(r =>
+            r && typeof r === 'object' && Array.isArray(r.intervals) && r.intervals.length > 0
+          );
+          if (!validRoutines) {
+            showToast(t().toasts.restoreInvalid);
+            return;
+          }
+
+          const ok = await showConfirm(
+            t().modals.restoreTitle,
+            t().modals.restoreMsg,
+            t().modals.restoreConfirm
+          );
+          if (!ok) return;
+
+          stopMusicPreviewIfRunning();
+          const availableTrackIds = new Set(savedTracks.map(tr => tr.id));
+          let hadMissingTrack = false;
+
+          const restoredRoutines = backupData.routines.map(r => {
+            let trackId = typeof r.trackId === 'string' ? r.trackId : '';
+            if (trackId && !trackId.startsWith('builtin:') && !availableTrackIds.has(trackId)) {
+              trackId = 'builtin:drone';
+              hadMissingTrack = true;
+            }
+            return {
+              id: typeof r.id === 'string' && r.id ? r.id : uid(),
+              name: typeof r.name === 'string' ? r.name : '',
+              customName: Boolean(r.customName),
+              trackId,
+              intervals: r.intervals.map(iv => ({
+                id: typeof iv.id === 'string' && iv.id ? iv.id : uid(),
+                defaultKey: iv.defaultKey || undefined,
+                name: typeof iv.name === 'string' ? iv.name : '',
+                customName: Boolean(iv.customName),
+                minutes: Math.max(0, Math.min(180, parseInt(iv.minutes, 10) || 0)),
+                seconds: Math.max(0, Math.min(59, parseInt(iv.seconds, 10) || 0))
+              }))
+            };
+          });
+
+          const restoredSettings = Object.assign(
+            {
+              musicVolume: 50,
+              autoLoop: true,
+              transitionSound: 'singing-bowl',
+              transitionVolume: 70,
+              transitionEnabled: true
+            },
+            backupData.settings || {}
+          );
+
+          state.lang = backupData.lang === 'en' ? 'en' : 'fa';
+          state.routines = restoredRoutines;
+          state.activeRoutineId = restoredRoutines.some(r => r.id === backupData.activeRoutineId)
+            ? backupData.activeRoutineId
+            : restoredRoutines[0].id;
+          state.settings = restoredSettings;
+
+          audio.setMusicVolume(state.settings.musicVolume);
+          audio.setTransitionVolume(state.settings.transitionVolume);
+          audio.setLooping(state.settings.autoLoop);
+
+          saveState();
+          renderAll();
+          showToast(hadMissingTrack ? t().toasts.restoreSuccessFallback : t().toasts.restoreSuccess);
+        } catch (_) {
+          showToast(t().toasts.restoreInvalid);
+        } finally {
+          e.target.value = '';
+        }
+      });
+
       document.getElementById('musicVolumeSlider').addEventListener('input', (e) => {
         const val = parseInt(e.target.value, 10);
         state.settings.musicVolume = val;
         document.getElementById('musicVolumeLabel').textContent = val + '%';
         audio.setMusicVolume(val);
+        saveState();
+      });
+
+      document.getElementById('autoLoopToggle').addEventListener('change', (e) => {
+        state.settings.autoLoop = e.target.checked;
+        audio.setLooping(state.settings.autoLoop);
         saveState();
       });
 
@@ -2241,10 +3025,8 @@
           const saved = await saveTrackToDB(file);
           savedTracks.push({ id: saved.id, name: saved.name, type: saved.type, size: saved.size });
           const routine = getActiveRoutine();
-          if (!routine.trackId) {
-            routine.trackId = saved.id;
-            saveState();
-          }
+          routine.trackId = saved.id;
+          saveState();
           renderAll();
           showToast(t().toasts.trackSaved);
         } catch (_) {
